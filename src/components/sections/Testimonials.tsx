@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { testimonials } from "@/content/offerings";
+import { ficheGoogle, testimonials } from "@/content/offerings";
 import { site } from "@/content/site";
 import { submitRequest, useFormStart } from "@/lib/submitRequest";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -235,7 +235,27 @@ export function Testimonials() {
             Ce qu'ils disent
           </p>
           <p className="mt-2 text-center text-sm text-ink/70">
-            Avis laissés par nos clients et partenaires sur notre page Facebook.
+            Avis laissés par nos clients et partenaires sur Google et sur notre
+            page Facebook.
+          </p>
+
+          {/* La note est donnée avec sa date et un lien vers la fiche : un
+              chiffre que le visiteur peut vérifier lui-même, et qui ne se fait
+              pas passer pour une mesure en direct. */}
+          <p className="mt-4 text-center text-sm text-ink/70">
+            <span aria-hidden="true" className="text-gold-ink">
+              ★★★★★{" "}
+            </span>
+            {ficheGoogle.note} sur 5 — {ficheGoogle.total} avis sur{" "}
+            <a
+              href={ficheGoogle.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-block py-2 text-forest underline decoration-1 underline-offset-4 hover:text-brand-red"
+            >
+              notre fiche Google
+            </a>
+            , relevé du {ficheGoogle.releve}.
           </p>
 
           {/* Références vérifiables : le HCBE-Canada présente Precious comme
@@ -274,11 +294,24 @@ export function Testimonials() {
                 {current.author}
               </span>
               <span className="mt-1 block text-ink/75">{current.role}</span>
+              {/* Seuls les avis dont la plateforme d'origine comporte une note
+                  en affichent une : en prêter une aux avis Facebook serait
+                  l'inventer. */}
+              {current.etoiles ? (
+                <span className="mt-1 block text-gold-ink">
+                  <span aria-hidden="true">
+                    {"★".repeat(current.etoiles)}
+                  </span>
+                  <span className="sr-only">
+                    {current.etoiles} étoiles sur 5
+                  </span>
+                </span>
+              ) : null}
             </figcaption>
           </figure>
 
           {/* Zone tactile de 44 px autour de chaque pastille. */}
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex flex-wrap justify-center">
             {testimonials.map((item, position) => (
               <button
                 key={item.author}
