@@ -472,7 +472,8 @@ export const maison = [
 /**
  * Témoignages.
  *
- * Avis authentiques, recueillis sur la page Facebook de Precious. Seule la
+ * Avis authentiques, recueillis sur la fiche Google et sur la page Facebook
+ * de Precious, chacun portant sa provenance. Seule la
  * typographie a été reprise — apostrophes, accents, ponctuation. Les mots
  * sont ceux des personnes qui les ont écrits.
  *
@@ -481,7 +482,93 @@ export const maison = [
  * autorisation de figurer sur un site commercial. Les organismes sont nommés
  * en entier, puisqu'ils s'expriment au nom de leur structure.
  */
-export const testimonials = [
+interface Temoignage {
+  quote: string;
+  author: string;
+  /** Provenance de l'avis, affichée sous le nom. */
+  role: string;
+  /** Note donnée par l'auteur, quand la plateforme d'origine en comporte une. */
+  etoiles?: number;
+}
+
+/**
+ * État de la fiche Google au jour du relevé.
+ *
+ * C'est un relevé daté, pas un branchement : Google interdit de stocker ce
+ * que renvoie son API, et l'afficher en direct le sortirait du HTML prérendu.
+ * La date est donc affichée avec la note, pour qu'un chiffre vieilli ne passe
+ * pas pour un chiffre du jour. À refaire à la main de temps en temps.
+ */
+export const ficheGoogle = {
+  note: "5,0",
+  total: 12,
+  releve: "18 décembre 2026",
+  url: "https://maps.app.goo.gl/WGDr5vGE1jP8sdWr7",
+};
+
+export const testimonials: Temoignage[] = [
+  // Avis Google, relevés sur la fiche le 18 décembre 2026. Mêmes règles que
+  // pour Facebook : prénom et initiale, orthographe et ponctuation reprises,
+  // émojis retirés, mots inchangés. Les avis sans texte ne sont pas repris
+  // ici mais comptent dans la note affichée.
+  {
+    quote:
+      "J'ai enfin goûté aux jus naturels de Precious Jus et franchement, je recommande ! Les jus sont frais, naturels et vraiment délicieux. Mon préféré reste le bissap, un vrai régal ! Si vous aimez les bons jus naturels faits avec amour, n'hésitez surtout pas à commander chez Precious Jus. Vous allez vous régaler !",
+    author: "Linda L.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote:
+      "J'apprécie vraiment, le service est impeccable. Precious toujours souriante et accueillante. J'ai beaucoup aimé le pina colada, je vous recommande !",
+    author: "Melanie K.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote:
+      "J'ai beaucoup aimé les boissons naturelles au gingembre, et le jus de fleur d'hibiscus était vraiment très frais.",
+    author: "Hillary S.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote:
+      "Precious jus est une équipe professionnelle, accueillante et dynamique.",
+    author: "Liliane M.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote: "Excellente prestation de service.",
+    author: "Cheikh Tidiane B.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote: "Precious jus est vraiment exceptionnel.",
+    author: "Duval K.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote: "Cette entreprise est exceptionnelle.",
+    author: "Tresor P.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote: "Très satisfait.",
+    author: "Makola B.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
+  {
+    quote: "Génial.",
+    author: "Francky D.",
+    role: "Avis Google",
+    etoiles: 5,
+  },
   {
     quote: "C'était vraiment bon. Du jus 100 % naturel. Bravo.",
     author: "Reine F.",
