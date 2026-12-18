@@ -190,6 +190,42 @@ function ShareForm({ onClose }: { onClose: () => void }) {
   );
 }
 
+/**
+ * Bouton fléché, sur le modèle des flèches de chapitre de la section Maison :
+ * même cercle, même tracé, pour que les deux carrousels se manipulent pareil.
+ */
+function Fleche({
+  sens,
+  onClick,
+  className,
+}: {
+  sens: "precedent" | "suivant";
+  onClick: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={sens === "precedent" ? "Avis précédent" : "Avis suivant"}
+      className={cn(
+        "grid size-12 place-items-center rounded-full border border-ink/20 bg-blush transition-colors hover:border-ink hover:bg-ink hover:text-paper",
+        className,
+      )}
+    >
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+        <path
+          d={sens === "precedent" ? "M14 8H3m4-4L3 8l4 4" : "M2 8h11M9 4l4 4-4 4"}
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+  );
+}
+
 /** Carrousel d'avis : défilement automatique, arrêt au survol et au focus. */
 export function Testimonials() {
   const [index, setIndex] = useState(0);
@@ -207,6 +243,11 @@ export function Testimonials() {
     );
     return () => window.clearInterval(timer);
   }, [paused, sharing]);
+
+  /** Avance ou recule d'un avis, en bouclant aux deux bouts. */
+  function go(pas: number) {
+    setIndex((i) => (i + pas + testimonials.length) % testimonials.length);
+  }
 
   return (
     <section
@@ -275,6 +316,22 @@ export function Testimonials() {
             Bienvenue à l'immigrant.
           </p>
 
+          {/*
+            Sur grand écran, les flèches encadrent l'avis, dans la marge que
+            laisse la colonne de lecture. En dessous, il n'y a pas cette marge :
+            elles passent sous l'avis, autour du compteur.
+          */}
+          <div className="relative">
+            <Fleche
+              sens="precedent"
+              onClick={() => go(-1)}
+              className="absolute top-1/2 -left-24 hidden -translate-y-1/2 lg:grid"
+            />
+            <Fleche
+              sens="suivant"
+              onClick={() => go(1)}
+              className="absolute top-1/2 -right-24 hidden -translate-y-1/2 lg:grid"
+            />
           <figure
             key={current.author}
             className="mt-8 animate-[fade_700ms_var(--ease-out-soft)_both]"
@@ -309,6 +366,16 @@ export function Testimonials() {
               ) : null}
             </figcaption>
           </figure>
+          </div>
+
+          <div className="mt-10 flex items-center justify-center gap-6 lg:hidden">
+            <Fleche sens="precedent" onClick={() => go(-1)} />
+            <span className="font-ui text-xs font-bold tracking-[0.16em] text-ink/45">
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {String(testimonials.length).padStart(2, "0")}
+            </span>
+            <Fleche sens="suivant" onClick={() => go(1)} />
+          </div>
 
           {/* Zone tactile de 44 px autour de chaque pastille. */}
           <div className="mt-10 flex flex-wrap justify-center">
