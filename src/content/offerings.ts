@@ -195,6 +195,47 @@ export const services: Service[] = [
         src: "/assets/galerie/cocktails-18.webp",
         alt: "Bar à jus Precious vu en enfilade, présentoirs étagés et compositions florales",
       },
+      // Deux réceptions de décembre, aux palettes opposées — rose et or, puis
+      // bleu et blanc. Les montrer côte à côte dit mieux que n'importe quelle
+      // phrase que la carte et le décor suivent le thème du client.
+      {
+        src: "/assets/galerie/cocktails-21.webp",
+        alt: "Bar à mocktails Precious dressé devant trois compositions florales : flûtes bicolores, coupes rouges et fontaine de boisson rosée à la menthe",
+        caption: "Dressé aux couleurs de la réception",
+      },
+      {
+        src: "/assets/galerie/cocktails-23.webp",
+        alt: "Flûtes de mocktail en dégradé rouge et jaune garnies de concombre, à côté de flûtes rosées aux pétales séchés",
+      },
+      {
+        src: "/assets/galerie/cocktails-24.webp",
+        alt: "Flûtes rosées à la couronne violette, garnies de pétales de rose séchés, sur présentoir transparent",
+      },
+      {
+        src: "/assets/galerie/cocktails-25.webp",
+        alt: "Coupes de mocktail rouge au bord givré de noix de coco, décorées d'une fleur, entre gaufres salées et mini-burgers",
+      },
+      {
+        src: "/assets/galerie/cocktails-29.webp",
+        alt: "Table de réception Precious vue en enfilade : flûtes bicolores, coupes rouges givrées et gaufres salées",
+      },
+      {
+        src: "/assets/galerie/cocktails-22.webp",
+        alt: "Bar à mocktails Precious en bleu et blanc : verres orangés à l'ananas, jus verts au citron vert, flûtes au concombre et verrines de fruits",
+        caption: "Un autre thème, une autre carte",
+      },
+      {
+        src: "/assets/galerie/cocktails-28.webp",
+        alt: "Verres en dégradé orange et rouge coiffés d'ananas, et jus verts garnis d'une rondelle de citron vert",
+      },
+      {
+        src: "/assets/galerie/cocktails-27.webp",
+        alt: "Flûtes de mocktail clair habillées d'un ruban de concombre, sur chemin de table turquoise",
+      },
+      {
+        src: "/assets/galerie/cocktails-26.webp",
+        alt: "Coupes de mocktail vert menthe au bord de noix de coco bleue, garnies d'ananas et d'une cerise",
+      },
     ],
     formIntro:
       "Racontez-nous votre événement : nous vous proposons une carte et un devis.",
@@ -576,6 +617,38 @@ export const albums = [
         src: "/assets/galerie/bouchees-5.webp",
         alt: "Coupe de fromages, noix, amandes et fraises fraîches",
         caption: "Plateau de fromages et fruits",
+      },
+      {
+        src: "/assets/galerie/bouchees-6.webp",
+        alt: "Bouchées feuilletées garnies, coiffées de fromage et de fleurs comestibles, et mini-sandwichs au jambon et à la roquette",
+        caption: "Feuilletés et mini-sandwichs",
+      },
+      {
+        src: "/assets/galerie/bouchees-7.webp",
+        alt: "Brochettes de boulettes de viande et de banane plantain, poivron et oignon rouge, sur lit de salade",
+        caption: "Brochettes boulettes et plantain",
+      },
+      {
+        src: "/assets/galerie/bouchees-8.webp",
+        alt: "Gaufres salées garnies de salade, de fromage et de jambon cru, piquées d'une tomate cerise",
+        caption: "Gaufres salées",
+      },
+      {
+        src: "/assets/galerie/bouchees-9.webp",
+        alt: "Mini-burgers briochés garnis de salade, tomate et cornichon, sur plateau de bois",
+      },
+      {
+        src: "/assets/galerie/bouchees-10.webp",
+        alt: "Toasts au fromage frais, saucisson, chorizo et olive noire",
+      },
+      {
+        src: "/assets/galerie/bouchees-11.webp",
+        alt: "Verrines de fruits frais : ananas, raisin, framboises et mûre",
+        caption: "Verrines de fruits frais",
+      },
+      {
+        src: "/assets/galerie/bouchees-12.webp",
+        alt: "Verrines de fruits frais en étages : melon, ananas, grenade, kiwi et myrtilles",
       },
     ],
   },
