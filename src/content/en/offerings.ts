@@ -249,11 +249,16 @@ export const services: typeof FR.services = [
   },
 ];
 
+/**
+ * Les formations sont données en français (choix confirmé par Precious) :
+ * la page anglaise l'annonce dès l'étiquette de format, pour qu'un visiteur
+ * anglophone ne s'inscrive pas en croyant suivre un cours en anglais.
+ */
 export const formations: typeof FR.formations = [
   {
     id: "presentiel",
     badge: "In person",
-    format: "Montréal · Small groups",
+    format: "Montréal · Small groups · Taught in French",
     duree: "One 8-hour day, 9 a.m. to 5 p.m.",
     title: "Juice, cocktail & mocktail training — in person",
     intro:
@@ -289,7 +294,7 @@ export const formations: typeof FR.formations = [
   {
     id: "en-ligne",
     badge: "Online",
-    format: "Remote · Video sessions",
+    format: "Remote · Video sessions · Taught in French",
     duree: "3 sessions of 2.5 hours, by video call",
     title: "Juice, cocktail & mocktail training — online",
     intro:
@@ -558,7 +563,7 @@ export const questionsFormation: typeof FR.questionsFormation = [
   {
     question: "How long is the training?",
     reponse:
-      "In person: one full 8-hour day, from 9 a.m. to 5 p.m. Online: three 2.5-hour sessions by video call. Dates are set with the trainer.",
+      "In person: one full 8-hour day, from 9 a.m. to 5 p.m. Online: three 2.5-hour sessions by video call. Dates are set with the trainer. Both trainings are taught in French.",
   },
   {
     question: "Do you also learn to make juices, or only cocktails?",
