@@ -3,6 +3,7 @@ import { navigation, site } from "@/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * En-tête collant.
@@ -51,7 +52,7 @@ export function Header() {
       <div className="page-x flex min-h-24 items-center justify-between gap-6 lg:min-h-32">
         <a
           href="#accueil"
-          aria-label={`${site.name} — accueil`}
+          aria-label={ui.entete.accueil(site.name)}
           className="shrink-0"
         >
           <img
@@ -64,7 +65,10 @@ export function Header() {
           />
         </a>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav
+          aria-label={ui.entete.navigationPrincipale}
+          className="hidden lg:block"
+        >
           <ul className="flex items-center gap-8 font-ui text-base font-bold xl:gap-11">
             {navigation.map((link) => {
               const active = activeId === link.href.replace("#", "");
@@ -92,6 +96,19 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-5">
+          {/* Lien vers l'autre langue. Un vrai lien et non un bouton : chaque
+              version est une page à part entière, avec sa propre adresse,
+              que Google indexe et que l'on peut partager. Le libellé est
+              écrit dans la langue de la page visée, d'où `lang`. */}
+          <a
+            href={ui.langue.autre.href}
+            hrefLang={ui.langue.autre.hreflang}
+            lang={ui.langue.autre.lang}
+            aria-label={ui.langue.autre.nomAccessible}
+            className="hidden min-h-11 items-center rounded-full border border-ink/20 px-4 font-ui text-sm font-bold transition-colors hover:border-ink sm:inline-flex"
+          >
+            {ui.langue.autre.libelle}
+          </a>
           <SocialLinks className="hidden sm:flex" />
 
           <button
@@ -101,7 +118,7 @@ export function Header() {
             onClick={() => setOpen((value) => !value)}
             className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-ink/20 px-4 font-ui text-sm font-bold lg:hidden"
           >
-            {open ? "Fermer" : "Menu"}
+            {open ? ui.entete.fermerMenu : ui.entete.ouvrirMenu}
             <span aria-hidden="true" className="grid gap-1">
               <span
                 className={cn(
@@ -125,7 +142,7 @@ export function Header() {
         hidden={!open}
         className="page-x border-t border-ink/10 bg-paper/95 pb-6 backdrop-blur-xl lg:hidden"
       >
-        <nav aria-label="Navigation mobile">
+        <nav aria-label={ui.entete.navigationMobile}>
           <ul className="grid font-ui font-bold">
             {navigation.map((link) => (
               <li
@@ -146,6 +163,15 @@ export function Header() {
             ))}
           </ul>
         </nav>
+        <a
+          href={ui.langue.autre.href}
+          hrefLang={ui.langue.autre.hreflang}
+          lang={ui.langue.autre.lang}
+          aria-label={ui.langue.autre.nomAccessible}
+          className="mt-4 inline-flex min-h-11 items-center rounded-full border border-ink/20 px-4 font-ui text-sm font-bold sm:hidden"
+        >
+          {ui.langue.autre.libelle}
+        </a>
         <SocialLinks className="mt-6 sm:hidden" />
       </div>
     </header>

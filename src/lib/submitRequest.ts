@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { site } from "@/content/site";
+import { ui } from "@/content/ui";
 
 export interface RequestPayload {
   name: string;
@@ -10,6 +11,12 @@ export interface RequestPayload {
   message: string;
   /** Champs propres à un service ou à un type de demande. */
   details?: Record<string, string>;
+  /**
+   * Nature de la demande, indépendante de la langue : jus, donuts,
+   * evenements, formation, guide, rappel, temoignage ou autre. Le serveur
+   * s'en sert pour choisir l'accusé de réception.
+   */
+  categorie?: string;
   /** Horodatage d'ouverture du formulaire, fourni par `useFormStart`. */
   startedAt?: number;
   /** Valeur du champ piège. Vide chez un humain, remplie par un automate. */
@@ -63,6 +70,10 @@ function normalise(payload: RequestPayload) {
      * horloges n'ont aucune raison d'être synchronisées, et un écart de
      * quelques secondes suffirait à rejeter une saisie parfaitement normale.
      */
+    categorie: clean(payload.categorie ?? "", 20),
+    // Langue de la page d'où part la demande : l'accusé de réception est
+    // rédigé dans cette langue.
+    lang: ui.langue.code,
     elapsedMs: payload.startedAt ? Date.now() - payload.startedAt : 0,
     website: payload.website ?? "",
   };
@@ -70,12 +81,13 @@ function normalise(payload: RequestPayload) {
 
 /** Repli : ouvre la messagerie du visiteur avec la demande pré-remplie. */
 function openMailClient(payload: ReturnType<typeof normalise>) {
+  const secours = ui.formulaire.courrielSecours;
   const body = [
-    `Nom : ${payload.name}`,
-    `Courriel : ${payload.email}`,
-    payload.phone && `Téléphone : ${payload.phone}`,
-    payload.date && `Date souhaitée : ${payload.date}`,
-    `Besoin : ${payload.subject}`,
+    `${secours.nom} : ${payload.name}`,
+    `${secours.courriel} : ${payload.email}`,
+    payload.phone && `${secours.telephone} : ${payload.phone}`,
+    payload.date && `${secours.date} : ${payload.date}`,
+    `${secours.besoin} : ${payload.subject}`,
     ...Object.entries(payload.details).map(
       ([label, value]) => `${label} : ${value}`,
     ),
@@ -87,7 +99,7 @@ function openMailClient(payload: ReturnType<typeof normalise>) {
 
   window.location.href =
     `mailto:${site.contact.email}` +
-    `?subject=${encodeURIComponent(`Demande Precious — ${payload.subject}`)}` +
+    `?subject=${encodeURIComponent(secours.objet(payload.subject))}` +
     `&body=${encodeURIComponent(body)}`;
 }
 
@@ -135,8 +147,8 @@ export async function submitRequest(
     throw new Error(
       detail?.error ??
         (response.status === 429
-          ? "Trop de demandes envoyées coup sur coup. Réessayez dans un instant."
-          : "L'envoi n'a pas abouti."),
+          ? ui.formulaire.tropDeDemandes
+          : ui.formulaire.echecCourt),
     );
   }
 

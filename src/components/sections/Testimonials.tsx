@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { MentionConsentement } from "@/components/ui/MentionConsentement";
 import { fieldClass, labelClass, limits } from "@/components/ui/formStyles";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * Section « Témoignages ».
@@ -49,11 +50,14 @@ function ShareForm({ onClose }: { onClose: () => void }) {
         name: String(data.get("name") ?? ""),
         email: String(data.get("email") ?? ""),
         phone: "",
-        subject: "Témoignage",
+        subject: ui.avis.formulaire.sujet,
+        categorie: "temoignage",
         website: String(data.get("website") ?? ""),
         date: "",
         message: String(data.get("message") ?? ""),
-        details: { Occasion: String(data.get("occasion") ?? "") },
+        details: {
+          [ui.avis.formulaire.detailOccasion]: String(data.get("occasion") ?? ""),
+        },
         startedAt,
       });
       setOutcome(result);
@@ -64,7 +68,7 @@ function ShareForm({ onClose }: { onClose: () => void }) {
       setError(
         cause instanceof Error && cause.message
           ? cause.message
-          : "L'envoi n'a pas abouti.",
+          : ui.formulaire.echecCourt,
       );
       setStatus("error");
     }
@@ -74,15 +78,15 @@ function ShareForm({ onClose }: { onClose: () => void }) {
     return (
       <div className="mt-10 rounded-2xl bg-paper/80 p-8 text-center">
         <p className="font-display text-xl text-forest">
-          Merci pour votre avis.
+          {ui.avis.formulaire.merci}
         </p>
         <p className="mt-3 text-ink/70">
           {outcome === "sent"
-            ? "Il nous est parvenu. Nous le publierons après vous en avoir reparlé."
-            : "Votre messagerie s'est ouverte avec l'avis pré-rempli : il ne reste qu'à l'envoyer."}
+            ? ui.avis.formulaire.recu
+            : ui.avis.formulaire.messagerie}
         </p>
         <Button variant="red" className="mt-7" onClick={onClose}>
-          Fermer
+          {ui.formulaire.fermer}
         </Button>
       </div>
     );
@@ -95,13 +99,13 @@ function ShareForm({ onClose }: { onClose: () => void }) {
     >
       <p aria-hidden="true" className="hidden">
         <label>
-          Ne pas remplir
+          {ui.formulaire.piege}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
 
       <label htmlFor={`${ids}-name`} className={labelClass}>
-        Votre nom
+        {ui.avis.formulaire.nom}
         <input
           ref={firstField}
           id={`${ids}-name`}
@@ -109,20 +113,20 @@ function ShareForm({ onClose }: { onClose: () => void }) {
           type="text"
           required
           autoComplete="name"
-          placeholder="Prénom et initiale"
+          placeholder={ui.avis.formulaire.nomExemple}
           className={fieldClass}
           {...limits.name}
         />
       </label>
 
       <label htmlFor={`${ids}-occasion`} className={labelClass}>
-        L'occasion
+        {ui.avis.formulaire.occasion}
         <input
           id={`${ids}-occasion`}
           name="occasion"
           type="text"
           required
-          placeholder="Mariage, commande, formation…"
+          placeholder={ui.avis.formulaire.occasionExemple}
           className={fieldClass}
           {...limits.text}
         />
@@ -132,9 +136,9 @@ function ShareForm({ onClose }: { onClose: () => void }) {
         htmlFor={`${ids}-email`}
         className={cn(labelClass, "sm:col-span-2")}
       >
-        Courriel{" "}
+        {ui.avis.formulaire.courriel}{" "}
         <span className="lowercase tracking-normal">
-          (pour vous recontacter)
+          {ui.avis.formulaire.courrielPrecision}
         </span>
         <input
           id={`${ids}-email`}
@@ -143,7 +147,7 @@ function ShareForm({ onClose }: { onClose: () => void }) {
           required
           autoComplete="email"
           inputMode="email"
-          placeholder="vous@exemple.com"
+          placeholder={ui.formulaire.courrielExemple}
           className={fieldClass}
           {...limits.email}
         />
@@ -153,14 +157,14 @@ function ShareForm({ onClose }: { onClose: () => void }) {
         htmlFor={`${ids}-message`}
         className={cn(labelClass, "sm:col-span-2")}
       >
-        Votre témoignage
+        {ui.avis.formulaire.temoignage}
         <textarea
           id={`${ids}-message`}
           name="message"
           rows={4}
           required
           minLength={20}
-          placeholder="Racontez-nous en quelques mots…"
+          placeholder={ui.avis.formulaire.temoignageExemple}
           className={cn(fieldClass, "resize-y")}
           {...limits.message}
         />
@@ -168,7 +172,7 @@ function ShareForm({ onClose }: { onClose: () => void }) {
 
       {status === "error" ? (
         <p role="alert" className="text-sm text-[#a12d1c] sm:col-span-2">
-          {error} Vous pouvez aussi écrire à{" "}
+          {error} {ui.formulaire.ecrireA}{" "}
           <a href={`mailto:${site.contact.email}`} className="underline">
             {site.contact.email}
           </a>
@@ -178,10 +182,10 @@ function ShareForm({ onClose }: { onClose: () => void }) {
 
       <div className="flex flex-wrap gap-4 sm:col-span-2">
         <Button type="submit" variant="red" disabled={status === "sending"}>
-          {status === "sending" ? "Envoi en cours…" : "Envoyer mon avis"}
+          {status === "sending" ? ui.formulaire.envoi : ui.avis.formulaire.envoyer}
         </Button>
         <Button type="button" variant="forest" onClick={onClose}>
-          Annuler
+          {ui.formulaire.annuler}
         </Button>
       </div>
 
@@ -207,7 +211,7 @@ function Fleche({
     <button
       type="button"
       onClick={onClick}
-      aria-label={sens === "precedent" ? "Avis précédent" : "Avis suivant"}
+      aria-label={sens === "precedent" ? ui.avis.precedent : ui.avis.suivant}
       className={cn(
         "grid size-12 place-items-center rounded-full border border-ink/20 bg-blush transition-colors hover:border-ink hover:bg-ink hover:text-paper",
         className,
@@ -260,8 +264,8 @@ export function Testimonials() {
     >
       <div className="mx-auto w-full max-w-[82rem]">
         <SectionHeader
-          eyebrow="Notre communauté"
-          title="Les échos de notre passage"
+          eyebrow={ui.avis.surtitre}
+          title={ui.avis.titre}
         />
 
         <div className="relative mx-auto mt-24 max-w-[52rem]">
@@ -273,11 +277,10 @@ export function Testimonials() {
           </span>
 
           <p className="text-eyebrow text-center text-gold-ink">
-            Ce qu'ils disent
+            {ui.avis.accroche}
           </p>
           <p className="mt-2 text-center text-sm text-ink/70">
-            Avis laissés par nos clients et partenaires sur Google et sur notre
-            page Facebook.
+            {ui.avis.provenance}
           </p>
 
           {/* La note est donnée avec sa date et un lien vers la fiche : un
@@ -287,33 +290,32 @@ export function Testimonials() {
             <span aria-hidden="true" className="text-gold-ink">
               ★★★★★{" "}
             </span>
-            {ficheGoogle.note} sur 5 — {ficheGoogle.total} avis sur{" "}
+            {ui.avis.note(ficheGoogle.note, ficheGoogle.total)}{" "}
             <a
               href={ficheGoogle.url}
               target="_blank"
               rel="noreferrer noopener"
               className="inline-block py-2 text-forest underline decoration-1 underline-offset-4 hover:text-brand-red"
             >
-              notre fiche Google
+              {ui.avis.ficheGoogle}
             </a>
-            , relevé du {ficheGoogle.releve}.
+            {ui.avis.releve(ficheGoogle.releve)}
           </p>
 
           {/* Références vérifiables : le HCBE-Canada présente Precious comme
               partenaire boissons officiel sur son propre site. On y renvoie,
               plutôt que d'affirmer sans preuve. */}
           <p className="mx-auto mt-4 max-w-[62ch] text-center text-sm text-ink/70">
-            Partenaire boissons officiel de la{" "}
+            {ui.avis.partenaires.avant}{" "}
             <a
               href="https://hcbe-canada.ca/communaute/evenements/"
               target="_blank"
               rel="noreferrer noopener"
               className="inline-block py-2 text-forest underline decoration-1 underline-offset-4 hover:text-brand-red"
             >
-              Fête nationale du Bénin 2026
+              {ui.avis.partenaires.lien}
             </a>{" "}
-            (HCBE-Canada). Partenaire du Réseau des Femmes en Action et de BAI —
-            Bienvenue à l'immigrant.
+            {ui.avis.partenaires.apres}
           </p>
 
           {/*
@@ -338,7 +340,9 @@ export function Testimonials() {
             aria-live="polite"
           >
             <blockquote className="text-center text-[clamp(1.2rem,1.9vw,1.7rem)] leading-[1.5] text-ink">
-              « {current.quote} »
+              {ui.avis.guillemets[0]}
+              {current.quote}
+              {ui.avis.guillemets[1]}
             </blockquote>
 
             <span
@@ -351,6 +355,14 @@ export function Testimonials() {
                 {current.author}
               </span>
               <span className="mt-1 block text-ink/75">{current.role}</span>
+              {/* Sur la version anglaise, les avis sont traduits : on le dit,
+                  pour qu'aucune phrase ne passe pour les mots exacts de son
+                  auteur. La mention est vide en français. */}
+              {ui.avis.traduit ? (
+                <span className="mt-1 block text-sm text-ink/65">
+                  {ui.avis.traduit}
+                </span>
+              ) : null}
               {/* Seuls les avis dont la plateforme d'origine comporte une note
                   en affichent une : en prêter une aux avis Facebook serait
                   l'inventer. */}
@@ -360,7 +372,7 @@ export function Testimonials() {
                     {"★".repeat(current.etoiles)}
                   </span>
                   <span className="sr-only">
-                    {current.etoiles} étoiles sur 5
+                    {ui.avis.etoiles(current.etoiles)}
                   </span>
                 </span>
               ) : null}
@@ -384,7 +396,7 @@ export function Testimonials() {
                 key={item.author}
                 type="button"
                 onClick={() => setIndex(position)}
-                aria-label={`Avis de ${item.author}`}
+                aria-label={ui.avis.avisDe(item.author)}
                 aria-current={position === index ? "true" : undefined}
                 className="grid h-11 w-11 place-items-center"
               >
@@ -403,14 +415,14 @@ export function Testimonials() {
               <ShareForm onClose={() => setSharing(false)} />
             ) : (
               <>
-                <p className="text-ink/70">Vous avez fait appel à Precious ?</p>
+                <p className="text-ink/70">{ui.avis.invitation}</p>
                 <Button
                   variant="red"
                   className="mt-5"
                   onClick={() => setSharing(true)}
                   aria-expanded={sharing}
                 >
-                  Laisser un avis
+                  {ui.avis.laisserAvis}
                 </Button>
               </>
             )}

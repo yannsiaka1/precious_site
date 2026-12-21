@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal, STAGGER } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /** Pictogrammes des onglets, repris de la maquette. */
 const icons: Record<ServiceId, string> = {
@@ -64,22 +65,20 @@ export function Services({ activeId, onActiveChange }: ServicesProps) {
     >
       <div className="mx-auto w-full max-w-[82rem]">
         <SectionHeader
-          eyebrow="Nos créations"
-          title="Choisissez votre expérience."
+          eyebrow={ui.creations.surtitre}
+          title={ui.creations.titre}
         />
 
         <Reveal delay={STAGGER} className="mt-16 flex justify-center">
           <p className="max-w-[52ch] text-center text-[clamp(1.05rem,1.35vw,1.3rem)] leading-[1.55] text-ink/80">
-            Une envie gourmande, une commande de boissons ou un événement à
-            imaginer ? Parcourez chaque univers, puis envoyez votre demande en
-            quelques instants.
+            {ui.creations.intro}
           </p>
         </Reveal>
 
         <Reveal delay={STAGGER * 2} className="mt-12">
           <div
             role="tablist"
-            aria-label="Univers Precious"
+            aria-label={ui.creations.ongletsNom}
             onKeyDown={onKeyDown}
             className="flex flex-wrap justify-center gap-4 sm:gap-8"
           >
@@ -185,7 +184,7 @@ export function Services({ activeId, onActiveChange }: ServicesProps) {
                       {active.action}
                     </Button>
                     <Button as="a" href="#contact" variant="forest">
-                      Poser une question
+                      {ui.creations.poserQuestion}
                     </Button>
                   </div>
 
@@ -199,7 +198,7 @@ export function Services({ activeId, onActiveChange }: ServicesProps) {
                   {active.id === "jus" ? (
                     <div className="mt-10 border-t border-ink/15 pt-7">
                       <p className="font-ui text-xs font-bold tracking-[0.14em] text-ink/70 uppercase">
-                        Ou passez nous voir
+                        {ui.creations.pointsDeVente}
                       </p>
                       <ul className="mt-4 grid gap-2.5 text-[0.95rem]">
                         {site.pointsDeVente.map((point) => (

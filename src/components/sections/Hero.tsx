@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { HeroCarousel } from "@/components/ui/HeroCarousel";
 import { Reveal, STAGGER } from "@/components/ui/Reveal";
 import { useParallax } from "@/hooks/useParallax";
+import { ui } from "@/content/ui";
 
 /**
  * Section d'ouverture, reprise de la maquette « section_1 ».
@@ -39,23 +40,21 @@ export function Hero() {
       <div className="page-x grid w-full items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-6">
         <div>
           <Reveal variant="fade">
-            <p className="text-eyebrow text-gold-ink">Artisanat Végétal</p>
-            <p className="text-eyebrow mt-1.5 text-ink/70">
-              Jus · Donuts · Événements · Transmission
-            </p>
+            <p className="text-eyebrow text-gold-ink">{ui.hero.surtitre}</p>
+            <p className="text-eyebrow mt-1.5 text-ink/70">{ui.hero.univers}</p>
           </Reveal>
 
           <Reveal delay={STAGGER}>
             <h1 className="mt-8 font-display text-ink [text-shadow:0_2px_14px_rgba(255,255,255,0.55)]">
               <span className="block text-[clamp(1.3rem,2.35vw,2.2rem)] leading-[1.25] tracking-[0.01em] uppercase">
-                La{" "}
+                {ui.hero.titre.avant ? <>{ui.hero.titre.avant} </> : null}
                 <span className="text-[clamp(2.4rem,4.5vw,4.2rem)]">
-                  Nature
+                  {ui.hero.titre.motFort}
                 </span>{" "}
-                dans{" "}
+                {ui.hero.titre.apres}{" "}
               </span>
               <span className="mt-1 block text-[clamp(2.4rem,4.5vw,4.2rem)] leading-[1.15] tracking-[0.01em] uppercase">
-                chaque goutte.
+                {ui.hero.titre.ligne2}
               </span>
             </h1>
           </Reveal>
@@ -65,14 +64,14 @@ export function Hero() {
             delay={STAGGER * 2}
             className="mt-8 grid max-w-[30rem] gap-1.5"
           >
-            <p className="text-[clamp(1.1rem,1.45vw,1.4rem)] leading-[1.45] text-ink">
-              Prenez soin de votre santé et de votre bien-être avec nos jus
-              pressés et nos créations gourmandes.
-            </p>
-            <p className="text-[clamp(1.1rem,1.45vw,1.4rem)] leading-[1.45] text-ink">
-              Puis faites de ce savoir-faire le vôtre, avec notre ebook et nos
-              ateliers de formation.
-            </p>
+            {ui.hero.phrases.map((phrase) => (
+              <p
+                key={phrase}
+                className="text-[clamp(1.1rem,1.45vw,1.4rem)] leading-[1.45] text-ink"
+              >
+                {phrase}
+              </p>
+            ))}
           </Reveal>
 
           {/* Le second appel à l'action est légèrement décalé vers le bas :
@@ -82,7 +81,7 @@ export function Hero() {
             className="mt-12 flex flex-wrap items-start gap-4 sm:gap-5"
           >
             <Button as="a" href="#creations" variant="redFilled" size="lg">
-              Découvrir nos créations
+              {ui.hero.ctaCreations}
             </Button>
             <Button
               as="a"
@@ -93,7 +92,7 @@ export function Hero() {
               // survol l'écrasait, ce qui faisait sauter le bouton.
               className="sm:mt-4"
             >
-              Explorer les formations
+              {ui.hero.ctaFormations}
             </Button>
           </Reveal>
         </div>
@@ -108,7 +107,7 @@ export function Hero() {
               visuels={[
                 {
                   src: "/assets/hero-bouteilles.webp",
-                  alt: "Bouteilles de jus Precious alignées : gingembre, jus vert détox et Tango hibiscus",
+                  alt: ui.hero.altBouteilles,
                 },
                 { src: "/assets/hero-bouteilles-2.webp", alt: "" },
                 { src: "/assets/hero-bouteilles-3.webp", alt: "" },
@@ -116,11 +115,9 @@ export function Hero() {
             />
 
             <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 font-ui text-xs font-bold tracking-[0.14em] text-ink/60 uppercase">
-              <li>100 % bio</li>
-              <li>Sans alcool</li>
-              <li>Sans arôme artificiel</li>
-              <li>Sur commande</li>
-              <li>Dans nos points de vente</li>
+              {ui.hero.atouts.map((atout) => (
+                <li key={atout}>{atout}</li>
+              ))}
             </ul>
           </Reveal>
         </div>
@@ -129,7 +126,7 @@ export function Hero() {
       {/* Repère de défilement : signale que la page continue, sans texte. */}
       <a
         href="#savoir-faire"
-        aria-label="Aller à la section suivante"
+        aria-label={ui.hero.sectionSuivante}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-ink/45 transition-colors hover:text-ink lg:block"
       >
         <svg

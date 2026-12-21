@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryImage } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * Visionneuse plein écran d'un album.
@@ -62,7 +63,7 @@ export function Lightbox({
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      aria-label={`Galerie ${title}`}
+      aria-label={ui.galerie.nom(title)}
       className="m-0 h-dvh max-h-none w-dvw max-w-none bg-ink/95 p-0 text-paper backdrop:bg-ink/70"
     >
       <div className="flex h-full flex-col">
@@ -77,7 +78,7 @@ export function Lightbox({
             type="button"
             onClick={() => dialogRef.current?.close()}
             className="grid size-11 place-items-center rounded-full border border-paper/30 transition-colors hover:border-paper hover:bg-paper hover:text-ink"
-            aria-label="Fermer la galerie"
+            aria-label={ui.galerie.fermer}
           >
             <svg
               viewBox="0 0 16 16"
@@ -100,7 +101,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={() => go(-1)}
-            aria-label="Visuel précédent"
+            aria-label={ui.galerie.precedent}
             className="grid size-12 shrink-0 place-items-center rounded-full border border-paper/30 transition-colors hover:border-paper hover:bg-paper hover:text-ink"
           >
             <svg
@@ -144,7 +145,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={() => go(1)}
-            aria-label="Visuel suivant"
+            aria-label={ui.galerie.suivant}
             className="grid size-12 shrink-0 place-items-center rounded-full border border-paper/30 transition-colors hover:border-paper hover:bg-paper hover:text-ink"
           >
             <svg
@@ -171,7 +172,7 @@ export function Lightbox({
               key={image.src}
               type="button"
               onClick={() => setIndex(position)}
-              aria-label={`Voir le visuel ${position + 1}`}
+              aria-label={ui.galerie.voirVisuel(position + 1)}
               aria-current={position === index ? "true" : undefined}
               className={cn(
                 "h-16 w-24 shrink-0 overflow-hidden transition-opacity",

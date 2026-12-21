@@ -11,6 +11,9 @@
       content="Comment Precious recueille, utilise et protège vos renseignements personnels, conformément à la Loi 25 du Québec."
     />
     <link rel="canonical" href="https://precious-jus.com/confidentialite" />
+    <link rel="alternate" hreflang="fr-CA" href="https://precious-jus.com/confidentialite" />
+    <link rel="alternate" hreflang="en-CA" href="https://precious-jus.com/en/privacy" />
+    <link rel="alternate" hreflang="x-default" href="https://precious-jus.com/confidentialite" />
 
     <!-- Page légale : elle n'a pas à remonter dans les résultats de recherche
          avant la page d'accueil, mais elle doit rester accessible et indexable
@@ -116,6 +119,11 @@
         text-decoration: none;
         border-bottom: 2px solid var(--mango);
         padding-bottom: 2px;
+      }
+
+      /* Lien vers l'autre langue, posé à côté du retour au site. */
+      .retour + .retour {
+        margin-left: 1.5rem;
       }
 
       .retour:hover,
@@ -233,6 +241,11 @@
         </a>
         <br />
         <a class="retour" href="/">← Retour au site</a>
+        <!-- Même politique, en anglais : un lien plutôt qu'une traduction
+             automatique, pour que le texte légal reste celui qui a été relu. -->
+        <a class="retour" href="/en/privacy" hreflang="en-CA" lang="en"
+          >English version</a
+        >
       </header>
 
       <main>

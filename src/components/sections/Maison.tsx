@@ -3,6 +3,7 @@ import { maison } from "@/content/offerings";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal, STAGGER } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * Section « La maison » — le récit de la marque en trois chapitres.
@@ -30,7 +31,7 @@ export function Maison() {
   return (
     <section id="maison" className="page-x bg-paper py-20 md:py-28 lg:py-32">
       <div className="mx-auto w-full max-w-[82rem]">
-        <SectionHeader eyebrow="La maison" title="À propos de Precious" />
+        <SectionHeader eyebrow={ui.maison.surtitre} title={ui.maison.titre} />
 
         <Reveal delay={STAGGER} className="mt-24">
           {/* Sommaire : chaque chapitre est un onglet, la barre indique
@@ -122,7 +123,7 @@ export function Maison() {
                 type="button"
                 onClick={() => go(-1)}
                 className="grid size-12 place-items-center rounded-full border border-ink/20 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
-                aria-label="Chapitre précédent"
+                aria-label={ui.maison.chapitrePrecedent}
               >
                 <svg
                   viewBox="0 0 16 16"
@@ -144,7 +145,7 @@ export function Maison() {
                 type="button"
                 onClick={() => go(1)}
                 className="grid size-12 place-items-center rounded-full border border-ink/20 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
-                aria-label="Chapitre suivant"
+                aria-label={ui.maison.chapitreSuivant}
               >
                 <svg
                   viewBox="0 0 16 16"

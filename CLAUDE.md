@@ -23,7 +23,10 @@ statiques dans `public/`, servis tels quels, avec `cleanUrls` pour l'adresse.
 
 | Chemin                   | Contenu                                          |
 | ------------------------ | ------------------------------------------------ |
-| `src/content/`           | Tous les textes et données. Rien n'est écrit en dur dans un composant. |
+| `src/content/`           | Tous les textes et données, en français. Rien n'est écrit en dur dans un composant. |
+| `src/content/ui.ts`      | Textes d'interface : titres, boutons, libellés, messages |
+| `src/content/en/`        | La version anglaise des mêmes fichiers, plus son en-tête (`tete.html`) |
+| `public/en/`             | Pages statiques anglaises (politique de confidentialité) |
 | `src/components/sections/` | Une section de page par fichier                |
 | `src/components/ui/`     | Les briques réutilisées                          |
 | `api/contact.ts`         | Réception des formulaires, envoi des courriels    |
@@ -32,6 +35,23 @@ statiques dans `public/`, servis tels quels, avec `cleanUrls` pour l'adresse.
 
 Pour changer un texte, une adresse, un tarif : `src/content/`, pas un
 composant.
+
+## Deux langues
+
+Le site est construit deux fois à partir du même code : le français à la
+racine, l'anglais sous `/en/` (`vite.config.en.ts`). Un alias fait pointer
+`@/content/…` sur `src/content/en/…` pour l'anglais ; les composants ignorent
+la langue dans laquelle ils sont construits.
+
+- **Toute modification d'un texte se fait dans les deux langues.** Les
+  fichiers anglais sont typés sur les français et `src/content/en/parite.ts`
+  vérifie qu'aucun export ne manque : `tsc` échoue sinon.
+- La traduction est faite et relue à la main, jamais par un outil
+  automatique. Orthographe canadienne en anglais.
+- Les accusés de réception et les messages d'erreur du formulaire sont
+  bilingues dans `api/contact.ts` ; la langue vient de la page d'où part la
+  demande.
+- `npm run dev:en` lance la version anglaise en local.
 
 ## Règles de la maison
 

@@ -6,7 +6,7 @@ import {
   useFormStart,
   type SubmitOutcome,
 } from "@/lib/submitRequest";
-import { EVENT_SUBJECT, eventFields } from "@/content/forms";
+import { EVENT_SUBJECT, autresSujets, eventFields } from "@/content/forms";
 import { Field } from "@/components/ui/Field";
 import { releverDetails } from "@/lib/champs";
 import { fieldClass, labelClass, limits } from "@/components/ui/formStyles";
@@ -15,6 +15,7 @@ import { Reveal, STAGGER } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { MentionConsentement } from "@/components/ui/MentionConsentement";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * Section « Contact » — dernier bloc de la page.
@@ -33,10 +34,23 @@ type Status = "idle" | "sending" | "done" | "error";
 
 const subjects = [
   ...services.map((service) => service.title),
-  "Formation",
-  "Guide Precious",
-  "Autre demande",
+  ...autresSujets.map((sujet) => sujet.label),
 ];
+
+/**
+ * Catégorie stable d'un sujet, transmise avec la demande.
+ *
+ * Le libellé change d'une langue à l'autre ; la catégorie, non. C'est elle
+ * qui choisit le modèle d'accusé de réception côté serveur, ce qui évite de
+ * deviner la nature d'une demande à partir de mots français.
+ */
+function categorieDe(sujet: string): string {
+  return (
+    services.find((service) => service.title === sujet)?.id ??
+    autresSujets.find((autre) => autre.label === sujet)?.categorie ??
+    "autre"
+  );
+}
 
 interface ContactProps {
   subject: string;
@@ -51,7 +65,9 @@ interface ContactProps {
  */
 const SUJETS_DETAILLES = new Set([
   ...services.map((service) => service.title),
-  "Formation",
+  ...autresSujets
+    .filter((sujet) => sujet.categorie === "formation")
+    .map((sujet) => sujet.label),
 ]);
 
 export function Contact({
@@ -106,6 +122,7 @@ export function Contact({
         email: String(data.get("email") ?? ""),
         phone: String(data.get("phone") ?? ""),
         subject: String(data.get("subject") ?? ""),
+        categorie: categorieDe(String(data.get("subject") ?? "")),
         website: String(data.get("website") ?? ""),
         date: String(data.get("date") ?? ""),
         message: String(data.get("message") ?? ""),
@@ -117,11 +134,7 @@ export function Contact({
       formRef.current?.reset();
       setEmail("");
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "L'envoi n'a pas abouti. Réessayez ou écrivez-nous directement.",
-      );
+      setError(cause instanceof Error ? cause.message : ui.formulaire.echec);
       setStatus("error");
     }
   }
@@ -132,31 +145,21 @@ export function Contact({
       className="grain page-x bg-lime/60 py-20 md:py-28 lg:py-32"
     >
       <div className="mx-auto w-full max-w-[82rem]">
-        <SectionHeader
-          eyebrow="Parlons de votre projet"
-          title="Parlons de demain"
-        />
+        <SectionHeader eyebrow={ui.contact.surtitre} title={ui.contact.titre} />
 
         <div className="mt-20 grid items-center gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-20">
           <Reveal>
-            <p className="text-eyebrow text-gold-ink">Écrivez-nous</p>
+            <p className="text-eyebrow text-gold-ink">{ui.contact.ecrivez}</p>
             <p className="mt-5 max-w-[26ch] font-display text-[clamp(1.4rem,2.1vw,2rem)] leading-[1.25] text-forest">
-              Quelle expérience créons-nous pour vous ?
+              {ui.contact.question}
             </p>
 
             <div className="mt-7 grid gap-4 text-[clamp(1.02rem,1.2vw,1.15rem)] leading-[1.55] text-ink/80">
-              <p className="max-w-[38ch]">
-                Un mariage, un gala, un événement corporatif, un baby shower,
-                une réception privée, un anniversaire — ou simplement une
-                commande de jus pour la semaine et une boîte de donuts à offrir.
-              </p>
-              <p className="max-w-[38ch]">
-                Dites-nous l'occasion, le nombre de personnes et la date.
-              </p>
-              <p className="max-w-[38ch]">
-                Nous revenons vers vous avec une proposition claire — carte,
-                quantités, délais et prix — sans engagement de votre part.
-              </p>
+              {ui.contact.paragraphes.map((paragraphe) => (
+                <p key={paragraphe} className="max-w-[38ch]">
+                  {paragraphe}
+                </p>
+              ))}
             </div>
 
             <ul className="mt-9 grid gap-2.5">
@@ -185,7 +188,7 @@ export function Contact({
                 sept adresses réelles, chacune reliée à la marque. */}
             <div className="mt-10">
               <p className="font-ui text-xs font-bold tracking-[0.14em] text-ink/70 uppercase">
-                Où trouver nos jus
+                {ui.contact.ouTrouver}
               </p>
               <ul className="mt-4 grid gap-2.5 text-[0.98rem] text-ink/80">
                 {site.pointsDeVente.map((point) => (
@@ -201,7 +204,7 @@ export function Contact({
                 ))}
               </ul>
               <p className="mt-3 text-sm text-ink/65">
-                Et sur commande, partout à Montréal et dans les environs.
+                {ui.contact.surCommande}
               </p>
             </div>
           </Reveal>
@@ -231,20 +234,20 @@ export function Contact({
                   </svg>
                   <h3 className="mt-6 text-[clamp(1.5rem,2.2vw,2rem)] text-forest">
                     {outcome === "sent"
-                      ? "Votre demande est partie."
-                      : "Votre message est prêt à partir."}
+                      ? ui.formulaire.envoyee
+                      : ui.formulaire.prete}
                   </h3>
                   <p className="mt-4 max-w-sm text-ink/70">
                     {outcome === "sent"
-                      ? "Merci pour votre confiance. Nous revenons vers vous rapidement."
-                      : "Votre messagerie s'est ouverte avec la demande pré-remplie. Il ne reste qu'à l'envoyer."}
+                      ? ui.formulaire.merci
+                      : ui.formulaire.messagerie}
                   </p>
                   <Button
                     variant="red"
                     className="mt-8"
                     onClick={() => setStatus("idle")}
                   >
-                    Faire une autre demande
+                    {ui.contact.autreDemande}
                   </Button>
                 </div>
               ) : (
@@ -255,7 +258,7 @@ export function Contact({
                 >
                   <p aria-hidden="true" className="hidden">
                     <label>
-                      Ne pas remplir
+                      {ui.formulaire.piege}
                       <input
                         type="text"
                         name="website"
@@ -266,21 +269,21 @@ export function Contact({
                   </p>
 
                   <label htmlFor={`${ids}-name`} className={labelClass}>
-                    Nom complet
+                    {ui.formulaire.nomComplet}
                     <input
                       id={`${ids}-name`}
                       name="name"
                       type="text"
                       required
                       autoComplete="name"
-                      placeholder="Votre nom"
+                      placeholder={ui.formulaire.nomExemple}
                       className={fieldClass}
                       {...limits.name}
                     />
                   </label>
 
                   <label htmlFor={`${ids}-email`} className={labelClass}>
-                    Courriel
+                    {ui.formulaire.courriel}
                     <input
                       id={`${ids}-email`}
                       name="email"
@@ -289,7 +292,7 @@ export function Contact({
                       autoComplete="email"
                       inputMode="email"
                       spellCheck={false}
-                      placeholder="vous@exemple.com"
+                      placeholder={ui.formulaire.courrielExemple}
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       className={fieldClass}
@@ -298,11 +301,11 @@ export function Contact({
                   </label>
 
                   <label htmlFor={`${ids}-phone`} className={labelClass}>
-                    Téléphone
+                    {ui.formulaire.telephone}
                     {!detaille && (
                       <span className="lowercase tracking-normal">
                         {" "}
-                        (facultatif)
+                        {ui.formulaire.facultatif}
                       </span>
                     )}
                     <input
@@ -312,18 +315,18 @@ export function Contact({
                       required={detaille}
                       autoComplete="tel"
                       inputMode="tel"
-                      placeholder="514 000 0000"
+                      placeholder={ui.formulaire.telephoneExemple}
                       className={fieldClass}
                       {...limits.phone}
                     />
                   </label>
 
                   <label htmlFor={`${ids}-date`} className={labelClass}>
-                    Date souhaitée
+                    {ui.formulaire.date}
                     {!detaille && (
                       <span className="lowercase tracking-normal">
                         {" "}
-                        (facultatif)
+                        {ui.formulaire.facultatif}
                       </span>
                     )}
                     <input
@@ -337,7 +340,7 @@ export function Contact({
 
                   <fieldset className="col-span-full border-0 p-0">
                     <legend className={cn(labelClass, "mb-3")}>
-                      Nature de votre demande
+                      {ui.contact.nature}
                     </legend>
                     <div className="flex flex-wrap gap-2">
                       {subjects.map((option) => (
@@ -370,7 +373,7 @@ export function Contact({
                   {subject === EVENT_SUBJECT ? (
                     <fieldset className="col-span-full grid animate-[panel_450ms_var(--ease-out-soft)_both] gap-5 rounded-xl border border-forest/20 bg-cream/50 p-5 sm:grid-cols-2 sm:p-6">
                       <legend className="px-2 font-display text-base text-forest">
-                        Votre événement
+                        {ui.contact.evenement}
                       </legend>
                       {eventFields.map((field) => (
                         <Field key={field.name} field={field} />
@@ -382,13 +385,13 @@ export function Contact({
                     htmlFor={`${ids}-message`}
                     className={cn(labelClass, "col-span-full")}
                   >
-                    Votre projet
+                    {ui.contact.projet}
                     <textarea
                       id={`${ids}-message`}
                       name="message"
                       rows={4}
                       required
-                      placeholder="Type d'occasion, nombre de personnes, quantités, questions…"
+                      placeholder={ui.contact.projetExemple}
                       className={cn(fieldClass, "resize-y")}
                       {...limits.message}
                     />
@@ -399,7 +402,7 @@ export function Contact({
                       role="alert"
                       className="col-span-full text-sm text-[#a12d1c]"
                     >
-                      {error} Vous pouvez aussi écrire à{" "}
+                      {error} {ui.formulaire.ecrireA}{" "}
                       <a
                         href={`mailto:${site.contact.email}`}
                         className="underline"
@@ -418,8 +421,8 @@ export function Contact({
                     className="col-span-full mt-1 w-fit"
                   >
                     {status === "sending"
-                      ? "Envoi en cours…"
-                      : "Envoyer ma demande"}
+                      ? ui.formulaire.envoi
+                      : ui.formulaire.envoyer}
                   </Button>
 
                   <MentionConsentement className="col-span-full" />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { defilerVers } from "@/lib/defiler";
 import { site } from "@/content/site";
+import { ui } from "@/content/ui";
 
 /**
  * Bandeau d'ouverture : la vidéo de présentation, en plein écran.
@@ -110,7 +111,7 @@ export function Intro() {
   return (
     <section
       id="intro"
-      aria-label={`${site.name} en images`}
+      aria-label={ui.intro.nomAccessible(site.name)}
       /*
         `sticky top-0` : la section reste épinglée pendant que le site monte
         par-dessus. `origin-top` pour que le léger recul se fasse depuis le
@@ -208,8 +209,8 @@ export function Intro() {
         >
           <span className="sr-only">
             {sonActif
-              ? "Couper le son de la vidéo"
-              : "Activer le son de la vidéo"}
+              ? ui.intro.couperSon
+              : ui.intro.activerSon}
           </span>
           <svg
             viewBox="0 0 24 24"
@@ -244,7 +245,7 @@ export function Intro() {
         className="group absolute bottom-9 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2.5 text-paper"
       >
         <span className="font-ui text-xs font-bold tracking-[0.2em] uppercase">
-          Découvrir
+          {ui.intro.decouvrir}
         </span>
         <span
           aria-hidden="true"

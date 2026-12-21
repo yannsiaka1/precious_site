@@ -25,6 +25,10 @@ interface Payload {
   date: string;
   message: string;
   details: Record<string, string>;
+  /** Catégorie stable envoyée par le site (voir `categorieDe`). */
+  categorie: string;
+  /** Langue de la page d'où part la demande ; le français par défaut. */
+  lang: Langue;
 }
 
 /** Bornes de longueur, identiques à celles annoncées au navigateur. */
@@ -217,6 +221,199 @@ function diagnose(status: number, detail: string): string {
   return `Refus non identifié du service d'envoi (HTTP ${status}).`;
 }
 
+/** Langues dans lesquelles un accusé de réception peut être rédigé. */
+type Langue = "fr" | "en";
+
+/** Nature d'une demande, indépendante de la langue du formulaire. */
+type Categorie =
+  | "temoignage"
+  | "rappel"
+  | "evenements"
+  | "formation"
+  | "jus"
+  | "autre";
+
+/**
+ * Catégorie d'une demande.
+ *
+ * Le site envoie désormais une catégorie stable avec chaque formulaire. Faute
+ * de catégorie — une page restée ouverte avant la mise en ligne de cette
+ * version, par exemple —, on retombe sur l'ancienne lecture des mots du
+ * sujet, en français, pour que rien ne change pour ces demandes-là.
+ */
+function categorieDe(payload: Payload): Categorie {
+  switch (payload.categorie) {
+    case "temoignage":
+    case "rappel":
+    case "evenements":
+    case "formation":
+    case "jus":
+    case "autre":
+      return payload.categorie;
+    // Un guide se demande comme une formation, un donut se commande comme un
+    // jus : l'accusé est le même.
+    case "guide":
+      return "formation";
+    case "donuts":
+      return "jus";
+  }
+
+  const sujet = payload.subject.toLowerCase();
+  if (sujet.includes("témoignage")) return "temoignage";
+  if (sujet.includes("rappel")) return "rappel";
+  if (sujet.includes("événement") || sujet.includes("cocktail"))
+    return "evenements";
+  if (sujet.includes("formation") || sujet.includes("guide"))
+    return "formation";
+  if (sujet.includes("jus") || sujet.includes("donut")) return "jus";
+  return "autre";
+}
+
+interface Modele {
+  titre: string;
+  objet: string;
+  corps: string;
+  /** Phrase d'annonce de la suite ; à défaut, celle de la langue. */
+  suite?: string;
+}
+
+/**
+ * Textes des accusés de réception, dans chaque langue.
+ *
+ * Le français reprend mot pour mot les textes en place jusqu'ici. L'anglais
+ * en est la traduction relue ; toute modification de l'un doit être
+ * reportée dans l'autre.
+ */
+const ACCUSES: Record<
+  Langue,
+  {
+    modeles: Record<Categorie, Modele>;
+    suite: string;
+    signature: string;
+    adresse: string;
+    bonjour: (prenom: string) => string;
+    bonjourSeul: string;
+    recapitulatif: string;
+    votreMessage: string;
+    libelles: { nature: string; telephone: string; date: string };
+  }
+> = {
+  fr: {
+    suite: "Nous revenons vers vous très bientôt avec les prochaines étapes.",
+    signature: "Precious — Chaque expérience est précieuse",
+    adresse: "precious-jus.com",
+    bonjour: (prenom) => `Bonjour ${prenom},`,
+    bonjourSeul: "Bonjour,",
+    recapitulatif: "Récapitulatif de votre demande",
+    votreMessage: "Votre message",
+    libelles: {
+      nature: "Nature de la demande",
+      telephone: "Téléphone",
+      date: "Date souhaitée",
+    },
+    modeles: {
+      temoignage: {
+        titre: "Merci pour votre avis",
+        objet: "Merci pour votre avis — Precious",
+        corps:
+          "Merci d'avoir pris le temps de partager votre expérience. Votre retour nous touche, et il nourrit tout ce que nous faisons.",
+        suite:
+          "Nous le lisons attentivement. S'il doit paraître sur notre site, nous vous en reparlerons avant.",
+      },
+      rappel: {
+        titre: "Bienvenue chez Precious",
+        objet: "Votre demande est bien reçue — Precious",
+        corps:
+          "Merci pour votre confiance. Votre demande de rappel a bien été reçue et sera traitée avec soin, passion et excellence.",
+      },
+      evenements: {
+        titre: "Bienvenue chez Precious",
+        objet: "Votre demande de devis est bien reçue — Precious",
+        corps:
+          "Merci pour votre confiance. Votre demande de devis a bien été reçue et sera étudiée avec soin, passion et excellence.",
+        suite:
+          "Nous revenons vers vous très bientôt avec une proposition : carte, quantités, déroulé et prix.",
+      },
+      formation: {
+        titre: "Bienvenue chez Precious",
+        objet: "Votre demande est bien reçue — Precious",
+        corps:
+          "Merci pour votre confiance. Votre demande a bien été reçue et sera traitée avec soin, passion et excellence.",
+      },
+      jus: {
+        titre: "Bienvenue chez Precious",
+        objet: "Votre commande est bien reçue — Precious",
+        corps:
+          "Merci pour votre confiance. Votre commande a bien été reçue et sera traitée avec soin, passion et excellence.",
+      },
+      // « Autre demande » et tout sujet non prévu : formulation neutre, qui ne
+      // parle ni de commande ni de devis.
+      autre: {
+        titre: "Bienvenue chez Precious",
+        objet: "Votre message est bien reçu — Precious",
+        corps:
+          "Merci pour votre confiance. Votre message a bien été reçu et sera traité avec soin, passion et excellence.",
+      },
+    },
+  },
+  en: {
+    suite: "We'll get back to you very soon with the next steps.",
+    signature: "Precious — Every experience is precious",
+    adresse: "precious-jus.com/en/",
+    bonjour: (prenom) => `Hello ${prenom},`,
+    bonjourSeul: "Hello,",
+    recapitulatif: "Summary of your request",
+    votreMessage: "Your message",
+    libelles: {
+      nature: "Request",
+      telephone: "Phone",
+      date: "Preferred date",
+    },
+    modeles: {
+      temoignage: {
+        titre: "Thank you for your review",
+        objet: "Thank you for your review — Precious",
+        corps:
+          "Thank you for taking the time to share your experience. Your feedback means a lot to us, and it inspires everything we do.",
+        suite:
+          "We read it carefully. If it is to appear on our website, we'll talk with you about it first.",
+      },
+      rappel: {
+        titre: "Welcome to Precious",
+        objet: "We've received your request — Precious",
+        corps:
+          "Thank you for your trust. Your callback request has been received and will be handled with care, passion and excellence.",
+      },
+      evenements: {
+        titre: "Welcome to Precious",
+        objet: "We've received your quote request — Precious",
+        corps:
+          "Thank you for your trust. Your quote request has been received and will be reviewed with care, passion and excellence.",
+        suite:
+          "We'll get back to you very soon with a proposal: menu, quantities, timeline and price.",
+      },
+      formation: {
+        titre: "Welcome to Precious",
+        objet: "We've received your request — Precious",
+        corps:
+          "Thank you for your trust. Your request has been received and will be handled with care, passion and excellence.",
+      },
+      jus: {
+        titre: "Welcome to Precious",
+        objet: "We've received your order — Precious",
+        corps:
+          "Thank you for your trust. Your order has been received and will be handled with care, passion and excellence.",
+      },
+      autre: {
+        titre: "Welcome to Precious",
+        objet: "We've received your message — Precious",
+        corps:
+          "Thank you for your trust. Your message has been received and will be handled with care, passion and excellence.",
+      },
+    },
+  },
+};
+
 /**
  * Texte de l'accusé de réception, selon la nature de la demande.
  *
@@ -234,95 +431,54 @@ function accuseReception(payload: Payload): {
   html: string;
 } {
   const prenom = payload.name.split(/\s+/)[0] ?? "";
-  const sujet = payload.subject.toLowerCase();
-
-  let titre: string;
-  let objet: string;
-  let corps: string;
-  let suite =
-    "Nous revenons vers vous très bientôt avec les prochaines étapes.";
-
-  if (sujet.includes("témoignage")) {
-    titre = "Merci pour votre avis";
-    objet = "Merci pour votre avis — Precious";
-    corps =
-      "Merci d'avoir pris le temps de partager votre expérience. Votre retour nous touche, et il nourrit tout ce que nous faisons.";
-    suite =
-      "Nous le lisons attentivement. S'il doit paraître sur notre site, nous vous en reparlerons avant.";
-  } else if (sujet.includes("rappel")) {
-    titre = "Bienvenue chez Precious";
-    objet = "Votre demande est bien reçue — Precious";
-    corps =
-      "Merci pour votre confiance. Votre demande de rappel a bien été reçue et sera traitée avec soin, passion et excellence.";
-  } else if (sujet.includes("événement") || sujet.includes("cocktail")) {
-    titre = "Bienvenue chez Precious";
-    objet = "Votre demande de devis est bien reçue — Precious";
-    corps =
-      "Merci pour votre confiance. Votre demande de devis a bien été reçue et sera étudiée avec soin, passion et excellence.";
-    suite =
-      "Nous revenons vers vous très bientôt avec une proposition : carte, quantités, déroulé et prix.";
-  } else if (sujet.includes("formation") || sujet.includes("guide")) {
-    titre = "Bienvenue chez Precious";
-    objet = "Votre demande est bien reçue — Precious";
-    corps =
-      "Merci pour votre confiance. Votre demande a bien été reçue et sera traitée avec soin, passion et excellence.";
-  } else if (sujet.includes("jus") || sujet.includes("donut")) {
-    titre = "Bienvenue chez Precious";
-    objet = "Votre commande est bien reçue — Precious";
-    corps =
-      "Merci pour votre confiance. Votre commande a bien été reçue et sera traitée avec soin, passion et excellence.";
-  } else {
-    // « Autre demande » et tout sujet non prévu : formulation neutre, qui ne
-    // parle ni de commande ni de devis.
-    titre = "Bienvenue chez Precious";
-    objet = "Votre message est bien reçu — Precious";
-    corps =
-      "Merci pour votre confiance. Votre message a bien été reçu et sera traité avec soin, passion et excellence.";
-  }
-
-  const signature = "Precious — Chaque expérience est précieuse";
+  const t = ACCUSES[payload.lang];
+  const modele = t.modeles[categorieDe(payload)];
+  const { titre, objet, corps } = modele;
+  const suite = modele.suite ?? t.suite;
 
   // Récapitulatif discret : la personne retrouve ce qu'elle a écrit, ce qui
   // évite les envois en double quand on doute d'avoir bien validé.
   const recap: Array<[string, string]> = [
-    ["Nature de la demande", payload.subject],
-    ["Téléphone", payload.phone],
-    ["Date souhaitée", payload.date],
+    [t.libelles.nature, payload.subject],
+    [t.libelles.telephone, payload.phone],
+    [t.libelles.date, payload.date],
     ...Object.entries(payload.details),
   ].filter(([, valeur]) => valeur) as Array<[string, string]>;
+
+  const salutation = prenom ? t.bonjour(prenom) : t.bonjourSeul;
 
   const text = [
     titre,
     "",
-    prenom ? `Bonjour ${prenom},` : "Bonjour,",
+    salutation,
     "",
     corps,
     "",
     suite,
     "",
-    signature,
-    "precious-jus.com · Montréal",
+    t.signature,
+    `${t.adresse} · Montréal`,
     "",
     "—",
-    "Récapitulatif de votre demande :",
+    `${t.recapitulatif} :`,
     ...recap.map(([label, valeur]) => `  ${label} : ${valeur}`),
     "",
-    "Votre message :",
+    `${t.votreMessage} :`,
     payload.message,
   ].join("\n");
 
   const html = `
     <div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17321f;line-height:1.65;max-width:540px">
       <h1 style="margin:0 0 22px;font-size:21px;font-weight:600;color:#0d5429">${escapeHtml(titre)}</h1>
-      <p style="margin:0 0 16px">${prenom ? `Bonjour ${escapeHtml(prenom)},` : "Bonjour,"}</p>
+      <p style="margin:0 0 16px">${escapeHtml(salutation)}</p>
       <p style="margin:0 0 16px">${escapeHtml(corps)}</p>
       <p style="margin:0 0 28px">${escapeHtml(suite)}</p>
-      <p style="margin:0 0 4px;font-size:15px;color:#0d5429"><em>${escapeHtml(signature)}</em></p>
+      <p style="margin:0 0 4px;font-size:15px;color:#0d5429"><em>${escapeHtml(t.signature)}</em></p>
       <p style="margin:0 0 30px;font-size:13px;color:#5d6b60">
-        <a href="https://precious-jus.com/" style="color:#5d6b60">precious-jus.com</a> · Montréal
+        <a href="https://${t.adresse}" style="color:#5d6b60">precious-jus.com</a> · Montréal
       </p>
       <div style="padding-top:18px;border-top:1px solid #e4ded0">
-        <p style="margin:0 0 10px;color:#5d6b60;font-size:12px;letter-spacing:.06em;text-transform:uppercase">Récapitulatif de votre demande</p>
+        <p style="margin:0 0 10px;color:#5d6b60;font-size:12px;letter-spacing:.06em;text-transform:uppercase">${escapeHtml(t.recapitulatif)}</p>
         <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px">
           ${recap
             .map(
@@ -333,7 +489,7 @@ function accuseReception(payload: Payload): {
             )
             .join("")}
         </table>
-        <p style="margin:16px 0 6px;color:#5d6b60;font-size:12px;letter-spacing:.06em;text-transform:uppercase">Votre message</p>
+        <p style="margin:16px 0 6px;color:#5d6b60;font-size:12px;letter-spacing:.06em;text-transform:uppercase">${escapeHtml(t.votreMessage)}</p>
         <p style="margin:0;padding:12px 14px;background:#f7f2e7;border-radius:8px;white-space:pre-wrap;font-size:14px">${escapeHtml(payload.message)}</p>
       </div>
     </div>`;
@@ -346,6 +502,52 @@ function accuseReception(payload: Payload): {
    */
   return { subject: objet, text, html };
 }
+
+/**
+ * Messages d'erreur montrés au visiteur, dans la langue de sa page. Les
+ * journaux du serveur, eux, restent en français : ils ne sont lus que par
+ * la personne qui maintient le site.
+ */
+const ERREURS: Record<
+  Langue,
+  {
+    tropRapide: string;
+    tropLongtemps: string;
+    nom: string;
+    courriel: string;
+    message: string;
+    tropDeDemandes: string;
+    indisponible: string;
+    refuse: string;
+  }
+> = {
+  fr: {
+    tropRapide: "Envoi trop rapide. Réessayez dans un instant.",
+    tropLongtemps:
+      "La page est ouverte depuis longtemps. Rechargez-la puis réessayez.",
+    nom: "Merci d'indiquer votre nom.",
+    courriel: "L'adresse courriel semble incorrecte.",
+    message: "Merci de préciser votre demande.",
+    tropDeDemandes:
+      "Trop de demandes envoyées coup sur coup. Réessayez dans quelques minutes.",
+    indisponible: "Le service d'envoi est momentanément indisponible.",
+    refuse:
+      "Le service d'envoi a refusé la demande. Écrivez-nous directement en attendant.",
+  },
+  en: {
+    tropRapide: "Sent too quickly. Please try again in a moment.",
+    tropLongtemps:
+      "This page has been open for a long time. Reload it and try again.",
+    nom: "Please enter your name.",
+    courriel: "The email address looks incorrect.",
+    message: "Please tell us a little more about your request.",
+    tropDeDemandes:
+      "Too many requests sent in a row. Please try again in a few minutes.",
+    indisponible: "The sending service is temporarily unavailable.",
+    refuse:
+      "The sending service refused the request. Please write to us directly in the meantime.",
+  },
+};
 
 export default async function handler(request: Request): Promise<Response> {
   if (request.method !== "POST") {
@@ -366,6 +568,9 @@ export default async function handler(request: Request): Promise<Response> {
     return json({ error: "Requête illisible." }, 400);
   }
 
+  const langue: Langue = clean(raw["lang"], 5) === "en" ? "en" : "fr";
+  const erreur = ERREURS[langue];
+
   // Piège à robots : ce champ est invisible dans le formulaire.
   if (clean(raw["website"], 10)) {
     // On répond comme si tout allait bien : inutile d'informer l'automate.
@@ -381,15 +586,14 @@ export default async function handler(request: Request): Promise<Response> {
   const elapsed = Number(raw["elapsedMs"]) || 0;
   if (elapsed < MIN_FILL_MS) {
     return json(
-      { error: "Envoi trop rapide. Réessayez dans un instant." },
+      { error: erreur.tropRapide },
       400,
     );
   }
   if (elapsed > MAX_FILL_MS) {
     return json(
       {
-        error:
-          "La page est ouverte depuis longtemps. Rechargez-la puis réessayez.",
+        error: erreur.tropLongtemps,
       },
       400,
     );
@@ -403,6 +607,10 @@ export default async function handler(request: Request): Promise<Response> {
     date: clean(raw["date"], LIMITS["date"]!),
     message: clean(raw["message"], LIMITS["message"]!),
     details: {},
+    categorie: clean(raw["categorie"], 20),
+    // Toute valeur autre que « en » donne le français : c'est la langue de
+    // la maison, et celle de toutes les demandes antérieures à ce champ.
+    lang: langue,
   };
 
   const details = raw["details"];
@@ -417,13 +625,13 @@ export default async function handler(request: Request): Promise<Response> {
   }
 
   if (payload.name.length < 2) {
-    return json({ error: "Merci d'indiquer votre nom." }, 400);
+    return json({ error: erreur.nom }, 400);
   }
   if (!validEmail(payload.email)) {
-    return json({ error: "L'adresse courriel semble incorrecte." }, 400);
+    return json({ error: erreur.courriel }, 400);
   }
   if (payload.message.length < 5) {
-    return json({ error: "Merci de préciser votre demande." }, 400);
+    return json({ error: erreur.message }, 400);
   }
 
   // Quota compté ici seulement : la demande est complète et valide, c'est un
@@ -433,8 +641,7 @@ export default async function handler(request: Request): Promise<Response> {
   if (await rateLimited(ip)) {
     return json(
       {
-        error:
-          "Trop de demandes envoyées coup sur coup. Réessayez dans quelques minutes.",
+        error: erreur.tropDeDemandes,
       },
       429,
     );
@@ -446,6 +653,12 @@ export default async function handler(request: Request): Promise<Response> {
     ["Téléphone", payload.phone],
     ["Date souhaitée", payload.date],
     ["Nature de la demande", payload.subject],
+    // Une demande venue de la version anglaise arrive avec des libellés en
+    // anglais : on le signale en tête, pour que la réponse parte dans la
+    // langue du client.
+    ...(payload.lang === "en"
+      ? ([["Langue", "anglais — demande envoyée depuis la version anglaise du site"]] as Array<[string, string]>)
+      : []),
     ...Object.entries(payload.details),
   ].filter(([, value]) => value) as Array<[string, string]>;
 
@@ -558,7 +771,7 @@ export default async function handler(request: Request): Promise<Response> {
     response = await envoyer({
       to: recipient.email,
       replyTo: payload.email,
-      subject: `Precious — ${payload.subject} — ${payload.name}`,
+      subject: `Precious — ${payload.lang === "en" ? "[EN] " : ""}${payload.subject} — ${payload.name}`,
       text,
       html,
     });
@@ -567,7 +780,7 @@ export default async function handler(request: Request): Promise<Response> {
     // laisser croire que la demande est partie.
     console.error("[contact] Service d'envoi injoignable :", cause);
     return json(
-      { error: "Le service d'envoi est momentanément indisponible." },
+      { error: erreur.indisponible },
       503,
     );
   }
@@ -595,8 +808,7 @@ export default async function handler(request: Request): Promise<Response> {
      */
     return json(
       {
-        error:
-          "Le service d'envoi a refusé la demande. Écrivez-nous directement en attendant.",
+        error: erreur.refuse,
         ...(process.env["DEBUG_CONTACT"] === "1"
           ? {
               diagnostic: cause,
