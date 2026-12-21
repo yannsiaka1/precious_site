@@ -9,6 +9,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EbookCover } from "@/components/ui/EbookCover";
 import { Button } from "@/components/ui/Button";
 import { Reveal, STAGGER } from "@/components/ui/Reveal";
+import { ui } from "@/content/ui";
 
 /**
  * Section « L'académie Precious ».
@@ -63,7 +64,7 @@ function CarteFormation({
         <p className="mt-5 max-w-prose text-paper/85">{formation.intro}</p>
 
         <p className="mt-8 font-ui text-xs font-bold tracking-[0.16em] text-lime uppercase">
-          Ce que vous apprenez
+          {ui.academie.programme}
         </p>
         <ul className="mt-4 grid gap-2.5">
           {formation.programme.map((item) => (
@@ -75,7 +76,7 @@ function CarteFormation({
         </ul>
 
         <p className="mt-8 font-ui text-xs font-bold tracking-[0.16em] text-lime uppercase">
-          Ce qui est compris
+          {ui.academie.compris}
         </p>
         <ul className="mt-4 grid gap-2.5">
           {formation.includes.map((item) => (
@@ -153,8 +154,8 @@ export function Academy() {
       <div className="mx-auto w-full max-w-[82rem]">
         <SectionHeader
           tone="dark"
-          eyebrow="L'académie Precious"
-          title="Le savoir-faire se savoure. Il se partage aussi."
+          eyebrow={ui.academie.surtitre}
+          title={ui.academie.titre}
         />
 
         <div className="mt-28 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
@@ -164,7 +165,7 @@ export function Academy() {
             <Reveal>
               <div className="border border-lime/30 p-8 sm:p-10">
                 <p className="font-ui text-xs font-bold tracking-[0.16em] text-lime uppercase">
-                  Comment se déroule l'inscription
+                  {ui.academie.inscription}
                 </p>
                 <ol className="mt-5 grid gap-4">
                   {inscription.map((etape, index) => (
@@ -237,7 +238,7 @@ export function Academy() {
 
                 <div className="mt-auto pt-8">
                   <Button as="a" href="#academie" variant="red">
-                    Voir les deux formations
+                    {ui.academie.voirFormations}
                   </Button>
                 </div>
               </article>
@@ -249,7 +250,7 @@ export function Academy() {
             <Reveal delay={STAGGER * 2}>
               <div className="border border-lime/30 p-6 sm:p-8">
                 <p className="font-ui text-xs font-bold tracking-[0.16em] text-lime uppercase">
-                  Questions fréquentes
+                  {ui.academie.questions}
                 </p>
                 <div className="mt-4 grid">
                   {questionsFormation.map((item) => (

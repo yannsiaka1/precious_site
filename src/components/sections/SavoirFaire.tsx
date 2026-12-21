@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Reveal, STAGGER } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * Section « Notre savoir-faire » — les trois univers de la maison.
@@ -35,8 +36,8 @@ export function SavoirFaire({ onGoTo }: SavoirFaireProps) {
       <div className="mx-auto w-full max-w-[82rem]">
         <SectionHeader
           tone="dark"
-          eyebrow="Notre savoir-faire"
-          title="Une seule maison, trois façons de faire plaisir."
+          eyebrow={ui.savoirFaire.surtitre}
+          title={ui.savoirFaire.titre}
         />
 
         {/* Colonnes de 26,4 % séparées par 10,4 % — proportions de la maquette. */}
@@ -67,7 +68,7 @@ export function SavoirFaire({ onGoTo }: SavoirFaireProps) {
                 className="mt-7 w-fit"
                 onClick={() => onGoTo(card.target)}
               >
-                Voir les détails
+                {ui.savoirFaire.voirDetails}
               </Button>
 
               {/* Le cadre masque le débordement du zoom au survol. */}

@@ -13,9 +13,11 @@ import { Maison } from "@/components/sections/Maison";
 import { Realisations } from "@/components/sections/Realisations";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
+import { ui } from "@/content/ui";
+import { EVENT_SUBJECT } from "@/content/forms";
 
 export default function App() {
-  const [subject, setSubject] = useState("Cocktails & événements");
+  const [subject, setSubject] = useState(EVENT_SUBJECT);
   const [activeService, setActiveService] = useState<ServiceId>("jus");
   const [prefillEmail, setPrefillEmail] = useState("");
 
@@ -52,7 +54,7 @@ export default function App() {
         href="#contenu"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper"
       >
-        Aller au contenu
+        {ui.app.allerAuContenu}
       </a>
 
       {/*

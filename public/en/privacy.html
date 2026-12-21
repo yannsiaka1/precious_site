@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d5429" />
+
+    <title>Privacy policy — Precious</title>
+    <meta
+      name="description"
+      content="How Precious collects, uses and protects your personal information, in accordance with Quebec's Law 25."
+    />
+    <link rel="canonical" href="https://precious-jus.com/en/privacy" />
+    <link
+      rel="alternate"
+      hreflang="fr-CA"
+      href="https://precious-jus.com/confidentialite"
+    />
+    <link
+      rel="alternate"
+      hreflang="en-CA"
+      href="https://precious-jus.com/en/privacy"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://precious-jus.com/confidentialite"
+    />
+
+    <!-- Page légale : elle n'a pas à remonter dans les résultats de recherche
+         avant la page d'accueil, mais elle doit rester accessible et indexable
+         pour que l'obligation de publication soit réellement remplie. -->
+    <meta name="robots" content="index, follow" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!--
+      Traduction anglaise de public/confidentialite.html, servie à l'adresse
+      /en/privacy grâce à `cleanUrls`. Même structure, même style : toute
+      modification de la politique française doit être reportée ici, et la
+      date d'entrée en vigueur doit rester la même dans les deux langues.
+    -->
+    <!--
+      Page autonome, volontairement hors de l'application React.
+
+      Le site est généré en page unique : y ajouter une route demanderait de
+      changer le mode de génération pour un texte qui ne bouge qu'une fois par
+      an. Un fichier statique dans `public/` est servi tel quel par Vercel, et
+      `cleanUrls` lui donne l'adresse /confidentialite. Le style est écrit ici
+      plutôt qu'importé : la feuille de l'application porte un nom haché à
+      chaque build, qu'un fichier statique ne peut pas suivre.
+
+      Les polices sont celles du site, servies depuis le même domaine. La
+      politique de sécurité du contenu autorise `style-src 'unsafe-inline'`,
+      ce qui rend ce bloc licite ; aucun script n'est utilisé.
+    -->
+    <style>
+      @font-face {
+        font-family: "Cinzel";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/cinzel-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Bellefair";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/bellefair-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Akatab";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("/fonts/akatab-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Akatab";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("/fonts/akatab-latin-700-normal.woff2") format("woff2");
+      }
+
+      :root {
+        --ink: #17321f;
+        --forest: #0d5429;
+        --forest-deep: #07391c;
+        --mango: #f2a900;
+        --cream: #f7f2e7;
+        --paper: #fffdf8;
+        --leaf: #166905;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Akatab", system-ui, sans-serif;
+        font-size: 1.02rem;
+        line-height: 1.7;
+        /* Marge latérale de 20 px : la même règle que le site, qui évite tout
+           débordement horizontal sur un téléphone étroit. */
+        padding: 0 20px;
+        overflow-x: clip;
+      }
+
+      .enveloppe {
+        max-width: 46rem;
+        margin: 0 auto;
+      }
+
+      header.bandeau {
+        padding: 2rem 0 0;
+      }
+
+      header.bandeau img {
+        height: 5rem;
+        width: auto;
+      }
+
+      .retour {
+        display: inline-block;
+        margin-top: 1.4rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--forest);
+        text-decoration: none;
+        border-bottom: 2px solid var(--mango);
+        padding-bottom: 2px;
+      }
+
+      /* Lien vers l'autre langue, posé à côté du retour au site. */
+      .retour + .retour {
+        margin-left: 1.5rem;
+      }
+
+      .retour:hover,
+      .retour:focus-visible {
+        color: var(--forest-deep);
+      }
+
+      h1 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2rem, 5vw, 2.9rem);
+        line-height: 1.18;
+        color: var(--forest);
+        margin: 2.6rem 0 0.6rem;
+      }
+
+      .date {
+        font-size: 0.9rem;
+        color: rgba(23, 50, 31, 0.7);
+        margin: 0 0 2.6rem;
+      }
+
+      h2 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(1.35rem, 3vw, 1.75rem);
+        color: var(--forest);
+        margin: 2.8rem 0 0.9rem;
+        padding-top: 1.6rem;
+        border-top: 1px solid rgba(23, 50, 31, 0.15);
+      }
+
+      h3 {
+        font-family: "Bellefair", Georgia, serif;
+        font-weight: 400;
+        font-size: 1.3rem;
+        color: var(--forest-deep);
+        margin: 1.8rem 0 0.5rem;
+      }
+
+      p,
+      li {
+        color: rgba(23, 50, 31, 0.88);
+      }
+
+      ul {
+        padding-left: 1.2rem;
+      }
+
+      li {
+        margin-bottom: 0.5rem;
+      }
+
+      a {
+        color: var(--forest);
+      }
+
+      .encadre {
+        background: var(--cream);
+        border-left: 3px solid var(--mango);
+        padding: 1.3rem 1.5rem;
+        margin: 1.6rem 0;
+      }
+
+      .encadre p:first-child {
+        margin-top: 0;
+      }
+
+      .encadre p:last-child {
+        margin-bottom: 0;
+      }
+
+      dl {
+        margin: 1.2rem 0;
+      }
+
+      dt {
+        font-weight: 700;
+        margin-top: 1rem;
+      }
+
+      dd {
+        margin: 0.2rem 0 0 0;
+        color: rgba(23, 50, 31, 0.8);
+      }
+
+      footer.pied {
+        margin-top: 4rem;
+        padding: 2rem 0 3rem;
+        border-top: 1px solid rgba(23, 50, 31, 0.15);
+        font-size: 0.92rem;
+        color: rgba(23, 50, 31, 0.7);
+      }
+
+      /* Zone tactile d'au moins 44 px pour tous les liens du corps de texte,
+         même règle que sur le site. */
+      footer.pied a,
+      .retour {
+        display: inline-block;
+        padding: 0.5rem 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="enveloppe">
+      <header class="bandeau">
+        <a href="/en/" aria-label="Precious — back to home">
+          <img
+            src="/assets/logo.webp"
+            alt="Precious — natural juice, mocktails and cocktails"
+            width="201"
+            height="159"
+          />
+        </a>
+        <br />
+        <a class="retour" href="/en/">← Back to the site</a>
+        <a class="retour" href="/confidentialite" hreflang="fr-CA" lang="fr"
+          >Version française</a
+        >
+      </header>
+
+      <main>
+        <h1>Privacy policy</h1>
+        <p class="date">In effect as of October 14, 2026</p>
+
+        <p>
+          Precious collects the minimum information needed to answer a request,
+          prepare an order or organize an event. This page explains what
+          information that is, why it is collected, how long it is kept and how
+          to request access to it, have it corrected or have it deleted.
+        </p>
+
+        <div class="encadre">
+          <p>
+            <strong>This site does not set any cookies</strong> and does not use
+            Google Analytics, advertising pixels or any other audience
+            measurement tool. Nothing is stored in your browser, and no data is
+            shared with a third party for advertising or profiling purposes.
+          </p>
+        </div>
+
+        <h2>Person in charge of the protection of personal information</h2>
+        <p>
+          In accordance with Quebec's
+          <em
+            >Act to modernize legislative provisions as regards the protection
+            of personal information</em
+          >
+          (Law 25), the person in charge within the business is:
+        </p>
+        <dl>
+          <dt>Precious — management</dt>
+          <dd>
+            By email:
+            <a href="mailto:Preciousck384@gmail.com">Preciousck384@gmail.com</a>
+          </dd>
+          <dd>
+            By phone:
+            <a href="tel:+15149772775">+1 514 977-2775</a>
+          </dd>
+        </dl>
+        <p>
+          Any question about this policy, any request for access or correction
+          and any complaint can be sent to this person. A response is provided
+          within thirty days.
+        </p>
+
+        <h2>Information collected</h2>
+        <p>
+          The only information collected is what you enter yourself in one of
+          the site's forms. Nothing is collected without your knowledge.
+        </p>
+
+        <h3>In all forms</h3>
+        <ul>
+          <li>Your name</li>
+          <li>Your email address</li>
+          <li>Your phone number</li>
+          <li>The content of the message you write</li>
+        </ul>
+
+        <h3>In addition, for an event request</h3>
+        <ul>
+          <li>The planned date, time and length</li>
+          <li>The event location</li>
+          <li>The expected number of guests</li>
+          <li>The type of occasion and the desired theme</li>
+          <li>The menu options you are interested in</li>
+          <li>The billing details you provide</li>
+        </ul>
+
+        <h3>For a review published on the site</h3>
+        <ul>
+          <li>Your first name and the initial of your last name</li>
+          <li>The context of the service</li>
+          <li>The text of your review</li>
+        </ul>
+        <p>
+          A review is only published with your consent, and only your first name
+          and the initial of your last name appear. You can ask for it to be
+          removed at any time.
+        </p>
+
+        <h2>Use</h2>
+        <p>This information is used only to:</p>
+        <ul>
+          <li>reply to you and send you an offer;</li>
+          <li>prepare and deliver an order or a service;</li>
+          <li>issue an invoice;</li>
+          <li>publish a review, when you have explicitly asked for it.</li>
+        </ul>
+        <p>
+          It is never sold, rented or traded. No mailing list is built from the
+          forms: the email field in the footer does not sign you up for
+          anything, it simply carries your address over to the contact form.
+        </p>
+        <p>
+          No decision about you is made by automated means, and no profiling is
+          carried out.
+        </p>
+
+        <h2>Consent</h2>
+        <p>
+          By sending a form, you consent to the information it contains being
+          used for the purposes described above. This consent is given freely:
+          no field is pre-ticked, and you can withdraw it at any time by writing
+          to the address given above.
+        </p>
+
+        <h2>Sharing with third parties</h2>
+        <p>
+          The information is shared only with the service providers that are
+          strictly necessary for the site to work, and only for the purposes
+          above:
+        </p>
+        <dl>
+          <dt>Vercel Inc. — website hosting</dt>
+          <dd>
+            Hosts the pages and runs the form. Servers located in the United
+            States.
+          </dd>
+
+          <dt>Resend (or Brevo) — email delivery</dt>
+          <dd>
+            Forwards the content of your form to the Precious inbox and sends
+            you the confirmation of receipt. Servers located in the United
+            States or in the European Union, depending on the provider used.
+          </dd>
+        </dl>
+
+        <div class="encadre">
+          <p>
+            <strong>Communication outside Quebec.</strong> These providers
+            process the information outside Quebec. Before choosing them,
+            Precious assessed that the information involved — a name, contact
+            details and the details of an event — is not sensitive, that it
+            receives adequate protection with these providers and that it is
+            governed by their contractual commitments. This assessment is
+            documented and can be consulted on request.
+          </p>
+        </div>
+
+        <h2>Retention</h2>
+        <dl>
+          <dt>Request not followed up</dt>
+          <dd>Kept for twelve months, then deleted.</dd>
+
+          <dt>Order or service completed</dt>
+          <dd>
+            Kept for seven years, the retention period for supporting documents
+            required by the tax authorities.
+          </dd>
+
+          <dt>Published review</dt>
+          <dd>
+            Kept as long as the review appears on the site, and deleted as soon
+            as it is removed.
+          </dd>
+        </dl>
+        <p>
+          At the end of these periods, the information is destroyed or
+          irreversibly anonymized.
+        </p>
+
+        <h2>Security</h2>
+        <ul>
+          <li>
+            The site is served exclusively over HTTPS, with a strict content
+            security policy.
+          </li>
+          <li>
+            The forms are protected against automated submissions and limited in
+            the number of submissions.
+          </li>
+          <li>Access to the inbox is restricted to Precious management.</li>
+          <li>
+            Every confidentiality incident is recorded in a register. If an
+            incident presents a risk of serious injury, the Commission d'accès à
+            l'information and the people concerned are notified without delay.
+          </li>
+        </ul>
+
+        <h2>Your rights</h2>
+        <p>Quebec law gives you the right to obtain:</p>
+        <ul>
+          <li>
+            <strong>access</strong> to the information Precious holds about you;
+          </li>
+          <li>
+            <strong>correction</strong> of information that is inaccurate,
+            incomplete or ambiguous;
+          </li>
+          <li>
+            <strong>deletion</strong> of information that no longer needs to be
+            kept;
+          </li>
+          <li><strong>withdrawal of your consent</strong>, at any time;</li>
+          <li>
+            <strong>portability</strong>: receiving the information you provided
+            in a structured, commonly used technological format.
+          </li>
+        </ul>
+        <p>
+          To exercise any of these rights, write to
+          <a href="mailto:Preciousck384@gmail.com">Preciousck384@gmail.com</a>.
+          If you are not satisfied with the response, you can file a complaint
+          with the
+          <a
+            href="https://www.cai.gouv.qc.ca/"
+            target="_blank"
+            rel="noreferrer noopener"
+            >Commission d'accès à l'information du Québec</a
+          >.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          This policy may be updated. The effective date shown at the top of the
+          page indicates the current version. Any substantial change will be
+          announced on the home page.
+        </p>
+
+        <p>
+          <em
+            >This policy is a translation of the French version. If the two
+            versions differ, the French version prevails.</em
+          >
+        </p>
+      </main>
+
+      <footer class="pied">
+        <p>
+          <strong>Precious</strong> — Montréal, Quebec<br />
+          <a href="mailto:Preciousck384@gmail.com">Preciousck384@gmail.com</a>
+          · <a href="tel:+15149772775">+1 514 977-2775</a>
+        </p>
+        <p>
+          The drinks are made in a kitchen that is not open to the public.
+          Orders are placed through the site, by email or by phone, and the
+          juices are also available from our retailers.
+        </p>
+        <p><a href="/en/">← Back to the site</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

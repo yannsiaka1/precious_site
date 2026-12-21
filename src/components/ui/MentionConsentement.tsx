@@ -1,3 +1,5 @@
+import { ui } from "@/content/ui";
+
 /**
  * Mention de consentement, affichée sous chaque bouton d'envoi.
  *
@@ -16,14 +18,12 @@ export function MentionConsentement({ className }: { className?: string }) {
   return (
     <p className={className}>
       <span className="text-sm text-ink/65">
-        En envoyant ce formulaire, vous acceptez que Precious utilise ces
-        renseignements pour vous répondre et préparer votre demande. Ils ne
-        sont ni vendus ni transmis à des fins publicitaires.{" "}
+        {ui.formulaire.consentement}{" "}
         <a
-          href="/confidentialite"
+          href={ui.langue.confidentialite}
           className="underline decoration-mango decoration-2 underline-offset-[5px] hover:text-ink"
         >
-          Politique de confidentialité
+          {ui.piedDePage.confidentialite}
         </a>
       </span>
     </p>

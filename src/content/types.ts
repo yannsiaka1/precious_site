@@ -139,3 +139,27 @@ export interface NavLink {
   href: string;
   label: string;
 }
+
+/**
+ * Type d'un contenu français, ses textes élargis en `string`.
+ *
+ * Sert à typer la version anglaise à partir de la française : mêmes clés,
+ * mêmes formes, mêmes fonctions, mais des textes libres. Un contenu déclaré
+ * `as const` en français aurait sinon pour type ses phrases exactes, et
+ * aucune traduction ne pourrait s'y conformer.
+ */
+export type Elargi<T> = T extends (...args: never[]) => unknown
+  ? T
+  : T extends string
+    ? string
+    : T extends number
+      ? number
+      : T extends boolean
+        ? boolean
+        : T extends readonly [infer A, infer B]
+          ? [Elargi<A>, Elargi<B>]
+          : T extends ReadonlyArray<infer U>
+            ? Elargi<U>[]
+            : T extends object
+              ? { [K in keyof T]: Elargi<T[K]> }
+              : T;

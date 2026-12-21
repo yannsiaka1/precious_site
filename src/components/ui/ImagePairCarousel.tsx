@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { GalleryImage } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 interface ImagePairCarouselProps {
   images: GalleryImage[];
@@ -118,8 +119,8 @@ export function ImagePairCarousel({
               onClick={() => setPage(index)}
               aria-label={
                 parPage === 1
-                  ? `Voir le visuel ${index + 1}`
-                  : `Voir les visuels ${index * 2 + 1} et ${index * 2 + 2}`
+                  ? ui.galerie.voirVisuel(index + 1)
+                  : ui.galerie.voirPaire(index * 2 + 1, index * 2 + 2)
               }
               aria-current={index === page ? "true" : undefined}
               // Zone tactile de 44 px, repère visuel inchangé.

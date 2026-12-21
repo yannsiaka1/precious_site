@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import type { RequestField } from "@/content/types";
 import { fieldClass, labelClass } from "./formStyles";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * Rend un champ décrit dans `content/`.
@@ -109,7 +110,7 @@ export function Field({ field }: { field: RequestField }) {
             onChange={(event) => setChoix(event.target.value)}
             className={fieldClass}
           >
-            <option value="">Choisir…</option>
+            <option value="">{ui.formulaire.choisir}</option>
             {field.options?.map((option) => (
               <option key={option} value={option}>
                 {option}

@@ -3,6 +3,7 @@ import { footerLinks, navigation, site } from "@/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { submitRequest, useFormStart } from "@/lib/submitRequest";
 import { Reveal, STAGGER } from "@/components/ui/Reveal";
+import { ui } from "@/content/ui";
 
 /**
  * Pied de page.
@@ -40,13 +41,13 @@ export function Footer({ onQuickWrite }: FooterProps) {
 
     try {
       const result = await submitRequest({
-        name: "Demande de rappel",
+        name: ui.piedDePage.rappel.nom,
         email: address,
         phone: "",
-        subject: "Rappel demandé",
+        subject: ui.piedDePage.rappel.sujet,
+        categorie: "rappel",
         date: "",
-        message:
-          "Cette personne a laissé son adresse dans le pied de page du site pour être recontactée.",
+        message: ui.piedDePage.rappel.message,
         startedAt,
       });
       setStatus(result === "sent" ? "sent" : "handoff");
@@ -66,7 +67,7 @@ export function Footer({ onQuickWrite }: FooterProps) {
               dans l'en-tête, pour que le navigateur réserve la place avant le
               chargement et que rien ne saute. Chargement différé : le pied de
               page est hors écran à l'arrivée. */}
-          <a href="#accueil" aria-label={`${site.name} — haut de page`}>
+          <a href="#accueil" aria-label={ui.piedDePage.hautDePage(site.name)}>
             <img
               src="/assets/logo.webp"
               alt={`${site.name} ${site.tagline}`}
@@ -82,8 +83,14 @@ export function Footer({ onQuickWrite }: FooterProps) {
           <SocialLinks className="mt-7" />
         </Reveal>
 
-        <Reveal as="nav" delay={STAGGER} aria-label="Pied de page">
-          <p className="text-eyebrow font-bold text-mango">Exploration</p>
+        <Reveal
+          as="nav"
+          delay={STAGGER}
+          aria-label={ui.piedDePage.nomNavigation}
+        >
+          <p className="text-eyebrow font-bold text-mango">
+            {ui.piedDePage.exploration}
+          </p>
           <ul className="mt-3 grid gap-0.5">
             {[...navigation, ...footerLinks].map((link) => (
               <li key={link.label}>
@@ -99,7 +106,9 @@ export function Footer({ onQuickWrite }: FooterProps) {
         </Reveal>
 
         <div>
-          <p className="text-eyebrow font-bold text-mango">La maison</p>
+          <p className="text-eyebrow font-bold text-mango">
+            {ui.piedDePage.maison}
+          </p>
           <ul className="mt-3 grid gap-0.5 text-paper/90">
             <li>
               <a
@@ -124,16 +133,13 @@ export function Footer({ onQuickWrite }: FooterProps) {
 
         <div>
           <p className="text-eyebrow font-bold text-mango">
-            Un projet en tête ?
+            {ui.piedDePage.projet}
           </p>
-          <p className="mt-5 text-paper/85">
-            Laissez votre adresse : nous reprenons contact avec vous pour en
-            parler.
-          </p>
+          <p className="mt-5 text-paper/85">{ui.piedDePage.projetTexte}</p>
 
           <form onSubmit={submit} className="mt-6">
             <label htmlFor="footer-email" className="sr-only">
-              Votre adresse courriel
+              {ui.piedDePage.adresse}
             </label>
             <div className="flex items-center gap-3 border-b border-paper/55 focus-within:border-paper">
               <input
@@ -143,13 +149,13 @@ export function Footer({ onQuickWrite }: FooterProps) {
                 maxLength={120}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="vous@exemple.com"
+                placeholder={ui.formulaire.courrielExemple}
                 className="min-w-0 flex-1 bg-transparent py-2.5 text-paper outline-none placeholder:text-paper/80"
               />
               <button
                 type="submit"
                 disabled={status === "sending"}
-                aria-label="Envoyer ma demande de rappel"
+                aria-label={ui.piedDePage.envoyerRappel}
                 className="grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-paper/15 disabled:opacity-50"
               >
                 <svg
@@ -176,12 +182,10 @@ export function Footer({ onQuickWrite }: FooterProps) {
               aria-live="polite"
               className="mt-3 min-h-5 text-sm text-paper/85"
             >
-              {status === "sending" && "Envoi en cours…"}
-              {status === "sent" && "Merci, nous vous recontactons bientôt."}
-              {status === "handoff" &&
-                "Votre messagerie s'est ouverte : il ne reste qu'à envoyer."}
-              {status === "error" &&
-                "L'envoi a échoué — utilisez le formulaire ci-dessus."}
+              {status === "sending" && ui.piedDePage.envoi}
+              {status === "sent" && ui.piedDePage.envoye}
+              {status === "handoff" && ui.piedDePage.messagerie}
+              {status === "error" && ui.piedDePage.echec}
             </p>
           </form>
         </div>
@@ -189,7 +193,7 @@ export function Footer({ onQuickWrite }: FooterProps) {
 
       <div className="mx-auto mt-16 flex w-full max-w-[82rem] flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-paper/20 pt-6 text-sm text-paper/80">
         <p>
-          © {year} {site.name}. Tous droits réservés.
+          © {year} {site.name}. {ui.piedDePage.droits}
         </p>
 
         {/* La Loi 25 exige que la politique soit « facilement accessible ».
@@ -199,12 +203,20 @@ export function Footer({ onQuickWrite }: FooterProps) {
             fichier statique hors de l'application React. */}
         <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <a
-            href="/confidentialite"
+            href={ui.langue.confidentialite}
             className="inline-block py-2 underline decoration-mango decoration-2 underline-offset-[6px] hover:text-paper"
           >
-            Politique de confidentialité
+            {ui.piedDePage.confidentialite}
           </a>
-          <span>Montréal, Québec</span>
+          <a
+            href={ui.langue.autre.href}
+            hrefLang={ui.langue.autre.hreflang}
+            lang={ui.langue.autre.lang}
+            className="inline-block py-2 hover:text-paper"
+          >
+            {ui.langue.autre.nomAccessible}
+          </a>
+          <span>{ui.piedDePage.lieu}</span>
         </p>
       </div>
     </footer>

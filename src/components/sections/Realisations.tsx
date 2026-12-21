@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { Reveal, STAGGER } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 /**
  * Section « Réalisations » — quatre albums cliquables.
@@ -43,8 +44,8 @@ export function Realisations() {
     >
       <div className="mx-auto w-full max-w-[82rem]">
         <SectionHeader
-          eyebrow="Réalisations"
-          title="Un aperçu de l'univers Precious"
+          eyebrow={ui.realisations.surtitre}
+          title={ui.realisations.titre}
         />
 
         <div className="mt-24 grid gap-4 sm:auto-rows-[15rem] sm:grid-cols-2 lg:auto-rows-[16rem] lg:grid-cols-4">
@@ -86,7 +87,7 @@ export function Realisations() {
                       {album.blurb}
                     </span>
                     <span className="mt-3 inline-flex items-center gap-2 font-ui text-xs font-bold tracking-[0.16em] uppercase">
-                      {album.images.length} visuels
+                      {ui.realisations.nombreVisuels(album.images.length)}
                       <svg
                         viewBox="0 0 16 16"
                         width="13"

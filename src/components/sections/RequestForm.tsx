@@ -12,6 +12,7 @@ import { fieldClass, labelClass, limits } from "@/components/ui/formStyles";
 import { Button } from "@/components/ui/Button";
 import { MentionConsentement } from "@/components/ui/MentionConsentement";
 import { cn } from "@/lib/cn";
+import { ui } from "@/content/ui";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -58,6 +59,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
         email: String(data.get("email") ?? ""),
         phone: String(data.get("phone") ?? ""),
         subject: service.title,
+        categorie: service.id,
         website: String(data.get("website") ?? ""),
         date: String(data.get("date") ?? ""),
         message: String(data.get("message") ?? ""),
@@ -67,11 +69,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
       setOutcome(result);
       setStatus("done");
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "L'envoi n'a pas abouti. Réessayez ou écrivez-nous directement.",
-      );
+      setError(cause instanceof Error ? cause.message : ui.formulaire.echec);
       setStatus("error");
     }
   }
@@ -99,17 +97,13 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
           tabIndex={-1}
           className="mt-6 font-display text-2xl text-forest"
         >
-          {outcome === "sent"
-            ? "Votre demande est partie."
-            : "Votre message est prêt à partir."}
+          {outcome === "sent" ? ui.formulaire.envoyee : ui.formulaire.prete}
         </p>
         <p className="mt-3 max-w-sm text-ink/70">
-          {outcome === "sent"
-            ? "Merci pour votre confiance. Nous revenons vers vous rapidement."
-            : "Votre messagerie s'est ouverte avec la demande pré-remplie. Il ne reste qu'à l'envoyer."}
+          {outcome === "sent" ? ui.formulaire.merci : ui.formulaire.messagerie}
         </p>
         <Button variant="red" className="mt-8" onClick={onClose}>
-          Revenir à {service.title.toLowerCase()}
+          {ui.commande.revenirA(service.title)}
         </Button>
       </div>
     );
@@ -119,7 +113,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
     <div className="p-8 sm:p-10 lg:p-12">
       <div className="flex items-start justify-between gap-6">
         <div>
-          <p className="text-eyebrow text-gold-ink">Votre demande</p>
+          <p className="text-eyebrow text-gold-ink">{ui.commande.surtitre}</p>
           <p
             ref={headingRef}
             tabIndex={-1}
@@ -133,7 +127,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
           onClick={onClose}
           className="mt-1 shrink-0 font-ui text-xs font-bold tracking-[0.14em] text-ink/50 uppercase transition-colors hover:text-brand-red"
         >
-          Retour
+          {ui.commande.retour}
         </button>
       </div>
 
@@ -142,7 +136,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
       <form onSubmit={onSubmit} className="mt-8 grid gap-6 sm:grid-cols-2">
         <p aria-hidden="true" className="hidden">
           <label>
-            Ne pas remplir
+            {ui.formulaire.piege}
             <input
               type="text"
               name="website"
@@ -153,21 +147,21 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
         </p>
 
         <label htmlFor={`${ids}-name`} className={labelClass}>
-          Nom complet
+          {ui.formulaire.nomComplet}
           <input
             id={`${ids}-name`}
             name="name"
             type="text"
             required
             autoComplete="name"
-            placeholder="Votre nom"
+            placeholder={ui.formulaire.nomExemple}
             className={fieldClass}
             {...limits.name}
           />
         </label>
 
         <label htmlFor={`${ids}-email`} className={labelClass}>
-          Courriel
+          {ui.formulaire.courriel}
           <input
             id={`${ids}-email`}
             name="email"
@@ -176,7 +170,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
             autoComplete="email"
             inputMode="email"
             spellCheck={false}
-            placeholder="vous@exemple.com"
+            placeholder={ui.formulaire.courrielExemple}
             className={fieldClass}
             {...limits.email}
           />
@@ -186,7 +180,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
           htmlFor={`${ids}-phone`}
           className={cn(labelClass, "sm:col-span-2")}
         >
-          Téléphone
+          {ui.formulaire.telephone}
           <input
             id={`${ids}-phone`}
             name="phone"
@@ -194,7 +188,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
             required
             autoComplete="tel"
             inputMode="tel"
-            placeholder="514 000 0000"
+            placeholder={ui.formulaire.telephoneExemple}
             className={fieldClass}
             {...limits.phone}
           />
@@ -210,13 +204,13 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
           htmlFor={`${ids}-message`}
           className={cn(labelClass, "sm:col-span-2")}
         >
-          Votre demande
+          {ui.commande.demande}
           <textarea
             id={`${ids}-message`}
             name="message"
             rows={3}
             required
-            placeholder="Parfums, contraintes, questions…"
+            placeholder={ui.commande.demandeExemple}
             className={cn(fieldClass, "resize-y")}
             {...limits.message}
           />
@@ -224,7 +218,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
 
         {status === "error" ? (
           <p role="alert" className="text-sm text-[#a12d1c] sm:col-span-2">
-            {error} Vous pouvez aussi écrire à{" "}
+            {error} {ui.formulaire.ecrireA}{" "}
             <a href={`mailto:${site.contact.email}`} className="underline">
               {site.contact.email}
             </a>
@@ -238,7 +232,7 @@ export function RequestForm({ service, onClose }: RequestFormProps) {
           disabled={status === "sending"}
           className="mt-2 w-fit sm:col-span-2"
         >
-          {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
+          {status === "sending" ? ui.formulaire.envoi : ui.formulaire.envoyer}
         </Button>
 
         <MentionConsentement className="sm:col-span-2" />

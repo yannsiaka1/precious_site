@@ -7,6 +7,20 @@ import type { RequestField } from "./types";
 export const EVENT_SUBJECT = "Cocktails & événements";
 
 /**
+ * Sujets du formulaire de contact qui ne sont pas un univers de création.
+ *
+ * La catégorie ne change pas d'une langue à l'autre : c'est elle que le
+ * serveur lit pour choisir l'accusé de réception, et non le libellé affiché.
+ * « formation » rend en outre le téléphone et la date obligatoires, comme
+ * pour une commande.
+ */
+export const autresSujets: Array<{ label: string; categorie: string }> = [
+  { label: "Formation", categorie: "formation" },
+  { label: "Guide Precious", categorie: "guide" },
+  { label: "Autre demande", categorie: "autre" },
+];
+
+/**
  * Questions posées en plus lorsque la demande concerne un événement.
  *
  * Elles reprennent le formulaire de commande utilisé jusqu'ici par Precious,

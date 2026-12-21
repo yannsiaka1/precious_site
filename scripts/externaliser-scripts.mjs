@@ -22,35 +22,47 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 const DIST = "dist";
-const PAGE = join(DIST, "index.html");
 
-let html = await readFile(PAGE, "utf8");
-
-// <script> sans attribut src et sans type "application/ld+json"
-const motif = /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g;
+/**
+ * Les deux pages générées : le français à la racine, l'anglais sous /en/.
+ * Les scripts sortis vont tous dans dist/assets, partagé par les deux.
+ */
+const PAGES = [join(DIST, "index.html"), join(DIST, "en", "index.html")];
 
 let sortis = 0;
-const remplacements = [];
 
-for (const found of html.matchAll(motif)) {
-  const code = found[1]?.trim();
-  if (!code) continue;
+for (const page of PAGES) {
+  let html = await readFile(page, "utf8");
 
-  // Nom de fichier dérivé du contenu : il change avec le code, ce qui évite
-  // qu'un navigateur serve une version périmée depuis son cache.
-  const empreinte = createHash("sha256").update(code).digest("hex").slice(0, 10);
-  const fichier = `assets/inline-${empreinte}.js`;
+  // <script> sans attribut src et sans type "application/ld+json"
+  const motif =
+    /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g;
 
-  await writeFile(join(DIST, fichier), `${code}\n`, "utf8");
-  remplacements.push([found[0], `<script src="/${fichier}"></script>`]);
-  sortis += 1;
+  const remplacements = [];
+
+  for (const found of html.matchAll(motif)) {
+    const code = found[1]?.trim();
+    if (!code) continue;
+
+    // Nom de fichier dérivé du contenu : il change avec le code, ce qui évite
+    // qu'un navigateur serve une version périmée depuis son cache.
+    const empreinte = createHash("sha256")
+      .update(code)
+      .digest("hex")
+      .slice(0, 10);
+    const fichier = `assets/inline-${empreinte}.js`;
+
+    await writeFile(join(DIST, fichier), `${code}\n`, "utf8");
+    remplacements.push([found[0], `<script src="/${fichier}"></script>`]);
+    sortis += 1;
+  }
+
+  for (const [avant, apres] of remplacements) {
+    html = html.replace(avant, apres);
+  }
+
+  await writeFile(page, html, "utf8");
 }
-
-for (const [avant, apres] of remplacements) {
-  html = html.replace(avant, apres);
-}
-
-await writeFile(PAGE, html, "utf8");
 
 console.log(
   sortis === 0

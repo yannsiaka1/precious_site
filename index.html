@@ -1,20 +1,43 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d5429" />
 
+    <!-- Icône d'onglet tirée du logo. Un .ico multi-tailles est lu partout,
+         y compris par la page de confidentialité qui le réclamait déjà ;
+         l'icône d'accueil iOS a un fond blanc, iOS noircissant la transparence. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bellefair-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/akatab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!--
+      Bloc propre à la langue, entre les deux repères ci-dessous : titre,
+      description, liens vers l'autre langue et données structurées. La
+      construction anglaise le remplace par src/content/en/tete.html
+      (voir vite.config.ts) ; tout ce qui est hors des repères est commun.
+    -->
+    <!-- tete:debut -->
     <title>Precious, jus naturel, mocktails et cocktails</title>
     <meta
       name="description"
       content="Jus 100 % bio pressés, cocktails et mocktails sans alcool, donuts artisanaux et formations à Montréal. Commandes et événements sur mesure."
     />
     <link rel="canonical" href="https://precious-jus.com/" />
+    <link rel="alternate" hreflang="fr-CA" href="https://precious-jus.com/" />
+    <link rel="alternate" hreflang="en-CA" href="https://precious-jus.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://precious-jus.com/" />
 
     <!-- Partage sur les réseaux et les messageries -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale:alternate" content="en_CA" />
     <meta property="og:site_name" content="Precious" />
     <meta
       property="og:title"
@@ -29,18 +52,6 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Icône d'onglet tirée du logo. Un .ico multi-tailles est lu partout,
-         y compris par la page de confidentialité qui le réclamait déjà ;
-         l'icône d'accueil iOS a un fond blanc, iOS noircissant la transparence. -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <link rel="preload" href="/fonts/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/bellefair-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/akatab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!--
       Données structurées : elles permettent à Google d'afficher le commerce
@@ -284,6 +295,7 @@
         ]
       }
     </script>
+    <!-- tete:fin -->
 
     <noscript>
       <style>
