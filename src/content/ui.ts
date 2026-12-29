@@ -69,8 +69,10 @@ export const ui = {
     ctaFormations: "Explorer les formations",
     altBouteilles:
       "Bouteilles de jus Precious alignées : gingembre, jus vert détox et Tango hibiscus",
+    // Pas de « bio » : Precious n'a pas de certification biologique, et le mot
+    // est réglementé au Canada comme au Québec.
     atouts: [
-      "100 % bio",
+      "100 % naturel",
       "Sans alcool",
       "Sans arôme artificiel",
       "Sur commande",
